@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { ContactForm } from "@/components/contact-form";
 import { ProjectCard } from "@/components/projects/project-card";
 import { Timeline } from "@/components/timeline";
 import { buttonVariants } from "@/components/ui/button";
@@ -77,18 +78,32 @@ export default function Home() {
         </ul>
       </section>
 
-      {/* Formulaire de contact (Server Action + Resend) à venir (US-05). */}
-      <section id="contact" aria-labelledby="contact-title" className="scroll-mt-20">
-        <h2 id="contact-title" className="text-2xl font-semibold tracking-tight">
-          Contact
-        </h2>
-        <p className="mt-3 max-w-2xl text-muted-foreground">
-          Une opportunité, une question ? Écris-moi à{" "}
-          <a href={`mailto:${site.email}`} className="text-foreground underline underline-offset-4">
-            {site.email}
-          </a>
-          .
-        </p>
+      <section
+        id="contact"
+        aria-labelledby="contact-title"
+        className="grid scroll-mt-20 gap-10 md:grid-cols-[1fr_1.6fr]"
+      >
+        <div>
+          <h2 id="contact-title" className="text-2xl font-semibold tracking-tight">
+            Contact
+          </h2>
+          <p className="mt-3 text-muted-foreground">
+            Une opportunité, une question ? Laisse-moi un message, je réponds rapidement.
+          </p>
+          <ul className="mt-6 flex flex-col gap-2 text-sm">
+            <li>
+              <a href={`mailto:${site.email}`} className="underline underline-offset-4">
+                {site.email}
+              </a>
+            </li>
+            <li>
+              <a href={site.links.linkedin} className="underline underline-offset-4">
+                LinkedIn
+              </a>
+            </li>
+          </ul>
+        </div>
+        <ContactForm />
       </section>
     </div>
   );

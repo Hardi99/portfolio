@@ -119,6 +119,20 @@ Critères d'acceptation :
 
 > Open Graph ne crée pas de « bulles cliquables » dans le site : il contrôle l'aperçu affiché quand le lien est partagé ailleurs. Pour qu'un projet ait son propre aperçu, il lui faut sa propre URL (`/projets/nom-du-projet`).
 
+### US-09 · Être marqué par le design du site
+
+**En tant que** recruteur,
+**je veux** un portfolio visuellement remarquable et mémorable,
+**afin de** retenir ce candidat parmi tous ceux que je vois passer, et percevoir son exigence de qualité.
+
+Critères d'acceptation :
+- Une direction artistique propre (typographie, couleurs, mise en page, détails) qui ne ressemble pas à un template.
+- Des animations soignées mais discrètes, qui respectent `prefers-reduced-motion`.
+- Le design ne dégrade ni la performance (Lighthouse Performance ≥ 90) ni l'accessibilité (contraste WCAG AA).
+- Le rendu est aussi soigné sur mobile que sur ordinateur.
+
+> Ajoutée après coup : « j'attends aussi que le portfolio soit incroyable visuellement ».
+
 ---
 
 ## Préférences et contraintes du propriétaire
