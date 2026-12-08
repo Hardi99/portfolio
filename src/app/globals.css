@@ -141,13 +141,13 @@
 
 @layer components {
   .badge-speaker {
-    @apply bg-pink-500/15 text-pink-700 dark:text-pink-300;
+    @apply bg-pink-500/15 text-pink-800 dark:text-pink-300;
   }
   .badge-hackathon {
-    @apply bg-amber-500/15 text-amber-700 dark:text-amber-300;
+    @apply bg-amber-500/15 text-amber-800 dark:text-amber-300;
   }
   .badge-bénévole {
-    @apply bg-emerald-500/15 text-emerald-700 dark:text-emerald-300;
+    @apply bg-emerald-500/15 text-emerald-800 dark:text-emerald-300;
   }
   .badge-participant {
     @apply bg-slate-500/15 text-slate-700 dark:text-slate-300;
