@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { cn } from "@/lib/utils";
@@ -12,7 +13,10 @@ const linkClass =
 
 // Navigation bureau : met en avant la section visible (aria-current + text-foreground).
 export function ActiveSectionNav({ items }: { items: readonly Item[] }) {
-  const [active, setActive] = useState<string | null>(null);
+  const pathname = usePathname();
+  // L'état est lié au chemin : après une navigation, l'ancienne section active est ignorée.
+  const [state, setState] = useState<{ path: string; id: string } | null>(null);
+  const active = state?.path === pathname ? state.id : null;
 
   useEffect(() => {
     const sections = document.querySelectorAll<HTMLElement>("section[id]");
@@ -20,14 +24,14 @@ export function ActiveSectionNav({ items }: { items: readonly Item[] }) {
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) setActive(entry.target.id);
+          if (entry.isIntersecting) setState({ path: pathname, id: entry.target.id });
         }
       },
       { rootMargin: "-40% 0px -55% 0px" },
     );
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, []);
+  }, [pathname]);
 
   return (
     <ul className="flex items-center gap-4 text-sm">
