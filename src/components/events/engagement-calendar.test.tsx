@@ -6,6 +6,10 @@ import type { TechEvent } from "@/content/types";
 
 import { EngagementCalendar } from "./engagement-calendar";
 
+// Le total est rendu en deux morceaux (« <b>2 événements</b> en 1 an ») : on compare le texte complet du paragraphe.
+const byFullText = (text: string) => (_: string, el: Element | null) =>
+  el?.tagName === "P" && el.textContent === text;
+
 const ev = (
   date: string,
   involvement: TechEvent["involvement"],
@@ -91,7 +95,7 @@ describe("EngagementCalendar", () => {
         now={{ year: 2025, month: 11 }}
       />,
     );
-    expect(screen.getByText("2 événements en 1 an")).toBeInTheDocument();
+    expect(screen.getByText(byFullText("2 événements en 1 an"))).toBeInTheDocument();
   });
 
   test("total calculé : plusieurs années", () => {
@@ -101,7 +105,7 @@ describe("EngagementCalendar", () => {
         now={{ year: 2025, month: 11 }}
       />,
     );
-    expect(screen.getByText("2 événements en 2 ans")).toBeInTheDocument();
+    expect(screen.getByText(byFullText("2 événements en 2 ans"))).toBeInTheDocument();
   });
 
   test("aucun événement : message vide", () => {

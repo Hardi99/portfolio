@@ -5,7 +5,7 @@ import "yet-another-react-lightbox/styles.css";
 import { useState } from "react";
 
 import { involvementLabels, involvements, type Involvement, type TechEvent } from "@/content/types";
-import { cn } from "@/lib/utils";
+import { chipClass, chipCountClass } from "@/components/ui/styles";
 
 import { EventCard } from "./event-card";
 
@@ -45,8 +45,9 @@ export function EventGallery({
   ];
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-wrap gap-2">
+    <div>
+      {/* `.roles` puis `.events` (3 colonnes, 14 px d'écart). */}
+      <div className="flex flex-wrap gap-1.5">
         {chips.map(({ value, label }) => {
           const pressed = filter === value;
           return (
@@ -55,23 +56,21 @@ export function EventGallery({
               type="button"
               aria-pressed={pressed}
               onClick={() => onFilterChange(value)}
-              className={cn(
-                "inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-card px-3 text-sm",
-                "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
-                pressed ? "bg-brand/15 ring-2 ring-brand/40" : "hover:bg-brand/15",
-              )}
+              className={chipClass(pressed)}
             >
-              {label} <span className="font-mono text-xs text-muted-foreground">{counts[value]}</span>
+              {label} <small className={chipCountClass}>{counts[value]}</small>
             </button>
           );
         })}
       </div>
 
-      <div aria-live="polite">
+      <div aria-live="polite" className="mt-3.5">
         {shown.length === 0 ? (
-          <p className="text-sm text-muted-foreground">Aucun événement de ce type pour l&apos;instant.</p>
+          <p className="text-[13px] text-muted-foreground">
+            Aucun événement de ce type pour l&apos;instant.
+          </p>
         ) : (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-3.5 sm:grid-cols-2 md:grid-cols-3">
             {shown.map((event) => (
               <EventCard
                 key={event.slug}

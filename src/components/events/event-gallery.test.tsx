@@ -57,7 +57,9 @@ describe("EventGallery", () => {
 
   test("date affichée sans dérive de fuseau", () => {
     render(<EventCard event={ev("2025-03-01", "participant")} />);
-    expect(screen.getByText(/MARS 2025 · Paris/)).toBeInTheDocument();
+    // Date et ville sont aux deux extrémités de la ligne (`.ev .meta`).
+    expect(screen.getByText("MARS 2025")).toBeInTheDocument();
+    expect(screen.getByText("Paris")).toBeInTheDocument();
   });
 
   test("ouvrir la galerie", async () => {

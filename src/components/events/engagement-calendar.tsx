@@ -4,13 +4,15 @@ import { useState } from "react";
 
 import { eventsByMonth, type MonthCell } from "@/content/stats";
 import type { TechEvent } from "@/content/types";
+import { cn } from "@/lib/utils";
 
 const monthName = new Intl.DateTimeFormat("fr-FR", { month: "long" });
 const INITIALS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
+// Les 4 niveaux de la maquette (#191D26, #2B2F6B, #4F55C9, #818CF8 en sombre).
 const LEVEL_CLASS = [
-  "bg-muted",
-  "bg-brand/30",
-  "bg-brand/60",
+  "bg-cal-0",
+  "bg-cal-1",
+  "bg-cal-2",
   "bg-brand",
 ] as const;
 // Texte du compteur : contraste >= 4,5:1 sur chaque niveau, en clair comme en sombre.
@@ -44,29 +46,34 @@ type Props = {
 
 export function EngagementCalendar({ events, now }: Props) {
   const { years, cells } = eventsByMonth(events, now);
-  const [detail, setDetail] = useState<string | null>(null);
+  const [detail, setDetail] = useState<{ head: string; names: string[] } | null>(null);
+  const [selected, setSelected] = useState<string | null>(null);
 
   const show = (cell: MonthCell) =>
-    setDetail(
-      [monthLabel(cell), ...cell.events.map((e) => e.name)].join(" · "),
-    );
+    setDetail({ head: monthLabel(cell), names: cell.events.map((e) => e.name) });
+  const select = (cell: MonthCell) => {
+    setSelected(`${cell.year}-${cell.month}`);
+    show(cell);
+  };
 
   const total = events.length;
 
+  // `.cal` de la maquette : carte, grille 44 px + 12 mois, légende puis détail.
   return (
     <div
       role="group"
       aria-label="Calendrier des événements"
-      className="space-y-4"
+      className="rounded-[12px] border border-border bg-card p-5"
     >
-      <div className="overflow-x-auto p-1">
-        <div className="grid min-w-[23.5rem] grid-cols-[2.5rem_repeat(12,minmax(1.5rem,1fr))] gap-1">
+      {/* La marge négative laisse la place au contour de focus sans décaler la grille. */}
+      <div className="-m-1 overflow-x-auto p-1">
+        <div className="grid min-w-[404px] grid-cols-[44px_repeat(12,minmax(24px,1fr))] items-center gap-1.5">
           <span aria-hidden="true" />
           {INITIALS.map((initial, i) => (
             <span
               key={i}
               aria-hidden="true"
-              className="text-center font-mono text-xs text-muted-foreground"
+              className="text-center font-mono text-[10px] text-faint"
             >
               {initial}
             </span>
@@ -76,34 +83,50 @@ export function EngagementCalendar({ events, now }: Props) {
               key={year}
               year={year}
               cells={cells.filter((c) => c.year === year)}
+              selected={selected}
               onShow={show}
+              onSelect={select}
             />
           ))}
+        </div>
+      </div>
+
+      <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 text-[12px] text-muted-foreground">
+        <p>
+          {total === 0 ? (
+            "Aucun événement pour l'instant"
+          ) : (
+            <>
+              <b className="text-foreground">
+                {total} événement{total > 1 ? "s" : ""}
+              </b>{" "}
+              en {years.length} an{years.length > 1 ? "s" : ""}
+            </>
+          )}
+        </p>
+        <div aria-hidden="true" className="flex items-center gap-1">
+          <span>moins</span>
+          {LEVEL_CLASS.map((cls) => (
+            <span key={cls} className={`inline-block h-2.5 w-3.5 rounded-[3px] ${cls}`} />
+          ))}
+          <span>plus</span>
         </div>
       </div>
 
       <p
         role="status"
         aria-live="polite"
-        className="min-h-6 text-sm text-foreground"
+        className="mt-3.5 min-h-11 border-t border-border pt-3.5 text-[13.5px] text-muted-foreground"
       >
-        {detail ?? "Survole ou sélectionne un mois pour voir ses événements."}
+        {detail === null ? (
+          "Survole ou sélectionne un mois pour voir ses événements."
+        ) : (
+          <>
+            <b className="font-medium text-foreground">{detail.head}</b>
+            {detail.names.map((name) => ` · ${name}`).join("")}
+          </>
+        )}
       </p>
-
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
-        <div aria-hidden="true" className="flex items-center gap-1">
-          <span>moins</span>
-          {LEVEL_CLASS.map((cls) => (
-            <span key={cls} className={`size-3 rounded-sm ${cls}`} />
-          ))}
-          <span>plus</span>
-        </div>
-        <p>
-          {total === 0
-            ? "Aucun événement pour l'instant"
-            : `${total} événement${total > 1 ? "s" : ""} en ${years.length} an${years.length > 1 ? "s" : ""}`}
-        </p>
-      </div>
     </div>
   );
 }
@@ -111,22 +134,25 @@ export function EngagementCalendar({ events, now }: Props) {
 function YearRow({
   year,
   cells,
+  selected,
   onShow,
+  onSelect,
 }: {
   year: number;
   cells: MonthCell[];
+  selected: string | null;
   onShow: (cell: MonthCell) => void;
+  onSelect: (cell: MonthCell) => void;
 }) {
   return (
     <>
-      <span className="self-center font-mono text-xs text-muted-foreground">
-        {year}
-      </span>
+      <span className="font-mono text-[11px] text-faint">{year}</span>
       {cells.map((cell) => {
-        const base = `flex aspect-square min-h-6 min-w-6 items-center justify-center rounded-sm text-xs ${LEVEL_CLASS[cell.level]} ${LEVEL_TEXT[cell.level]}`;
+        const base = `flex aspect-[1.6] min-h-6 min-w-6 items-center justify-center rounded-[5px] font-mono text-[10px] font-medium ${LEVEL_CLASS[cell.level]} ${LEVEL_TEXT[cell.level]}`;
         if (cell.future && cell.events.length === 0) {
           return <span key={cell.month} aria-hidden="true" className={base} />;
         }
+        const isSelected = selected === `${cell.year}-${cell.month}`;
         return (
           <button
             key={cell.month}
@@ -134,8 +160,13 @@ function YearRow({
             aria-label={cellLabel(cell)}
             onMouseEnter={() => onShow(cell)}
             onFocus={() => onShow(cell)}
-            onClick={() => onShow(cell)}
-            className={`${base} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring`}
+            onClick={() => onSelect(cell)}
+            className={cn(
+              base,
+              "outline-2 outline-offset-1 outline-transparent transition-transform duration-150 hover:scale-[1.08] motion-reduce:transition-none motion-reduce:hover:scale-100",
+              "focus-visible:outline-ring",
+              isSelected && "outline-foreground",
+            )}
           >
             <span aria-hidden="true" className="hidden sm:inline">
               {cell.events.length > 0 ? cell.events.length : ""}
