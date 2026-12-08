@@ -9,6 +9,17 @@ import { cn } from "@/lib/utils";
 
 import { EventCard } from "./event-card";
 
+const lightboxLabels = {
+  Previous: "Photo précédente",
+  Next: "Photo suivante",
+  Close: "Fermer",
+  Slide: "photo",
+  Carousel: "carrousel",
+  Lightbox: "Galerie photo",
+  "Photo gallery": "Galerie photo",
+  "{index} of {total}": "{index} sur {total}",
+};
+
 type Filter = Involvement | "all";
 type Counts = Record<Filter, number>;
 
@@ -76,6 +87,7 @@ export function EventGallery({
         open={lightbox.open}
         close={() => setLightbox((s) => ({ ...s, open: false }))}
         slides={lightbox.slides}
+        labels={lightboxLabels}
       />
     </div>
   );
