@@ -1,39 +1,41 @@
 import Link from "next/link";
 
-import { Eyebrow } from "@/components/eyebrow";
 import { StatCounter } from "@/components/home/stat-counter";
-import { buttonVariants } from "@/components/ui/button";
+import { btnPrimaryClass, btnSecondaryClass } from "@/components/ui/styles";
 import type { homeStats } from "@/content/stats";
 import { site } from "@/lib/site";
 
 // 3.5625rem = header sticky (h-14 + 1px de bordure) : le hero remplit exactement le premier écran.
+// Dans la maquette, le surtitre du hero est aussi visé par `.hero p` : 17 px / 1,65 et 18 px au-dessus.
 export function Hero({ stats }: { stats: ReturnType<typeof homeStats> }) {
   return (
     <section
       aria-labelledby="hero-title"
-      className="flex min-h-[calc(100svh-3.5625rem)] flex-col justify-center py-10"
+      className="flex min-h-[calc(100svh-3.5625rem)] flex-col justify-center pt-20 pb-10"
     >
-      <Eyebrow>Software engineer · {site.city}</Eyebrow>
+      <p className="mt-[18px] max-w-[600px] font-mono text-[17px] leading-[1.65] font-medium tracking-[0.12em] text-brand uppercase">
+        Software engineer · {site.city}
+      </p>
       <h1
         id="hero-title"
-        className="mt-3.5 max-w-[45rem] text-4xl leading-[1.05] font-semibold tracking-[-0.04em] sm:text-5xl lg:text-[3.25rem]"
+        className="mt-3.5 max-w-[720px] text-[36px] leading-[1.05] font-semibold tracking-[-0.04em] text-foreground sm:text-[44px] md:text-[52px]"
       >
         Je construis des produits web solides,{" "}
         <span className="text-brand">et je partage ce que j&apos;apprends.</span>
       </h1>
-      <p className="mt-[18px] max-w-[37.5rem] text-[17px] leading-[1.65] text-muted-foreground">
+      <p className="mt-[18px] max-w-[600px] text-[17px] leading-[1.65] text-muted-foreground">
         Du front au back, des librairies aux plugins Figma. Et très souvent dans un meetup, un
         hackathon ou une conférence tech.
       </p>
-      <div className="mt-7 flex flex-wrap gap-3">
-        <Link href="#competences" className={buttonVariants({ size: "lg" })}>
+      <div className="mt-7 flex flex-wrap gap-2.5">
+        <Link href="#competences" className={btnPrimaryClass}>
           Voir mes compétences
         </Link>
-        <Link href="#communaute" className={buttonVariants({ size: "lg", variant: "outline" })}>
+        <Link href="#communaute" className={btnSecondaryClass}>
           Mes événements
         </Link>
       </div>
-      <div className="mt-12 grid grid-cols-2 overflow-hidden rounded-xl border border-border md:grid-cols-4">
+      <div className="mt-12 grid grid-cols-2 overflow-hidden rounded-[12px] border border-border md:grid-cols-4">
         <StatCounter
           value={stats.projects}
           label="projets livrés"

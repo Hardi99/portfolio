@@ -36,11 +36,15 @@ export function StatCounter({
       <span className="sr-only">
         {value} {label}
       </span>
+      {/* `.stat b` (bloc, 28 px) suivi de `.stat span` (en ligne, 12,5 px) comme dans la maquette. */}
       <div aria-hidden>
-        <p data-testid="stat-visual" className="block text-[1.75rem] leading-tight font-semibold tracking-[-0.03em] text-foreground tabular-nums">
+        <p
+          data-testid="stat-visual"
+          className="block text-[28px] font-semibold tracking-[-0.03em] text-foreground tabular-nums"
+        >
           {display}
         </p>
-        <p className="mt-1 text-[12.5px] text-muted-foreground">{label}</p>
+        <span className="text-[12.5px] text-muted-foreground">{label}</span>
       </div>
     </div>
   );
