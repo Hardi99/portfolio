@@ -7,6 +7,8 @@ import { Suspense } from "react";
 import { Badge } from "@/components/ui/badge";
 import { getProject, projects } from "@/content/projects";
 import { projectTypeLabels, type ProjectLinks } from "@/content/types";
+import { containerClass } from "@/components/ui/styles";
+import { cn } from "@/lib/utils";
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
@@ -30,7 +32,7 @@ const linkLabels: Record<keyof ProjectLinks, string> = {
 
 export default function ProjectPage({ params }: PageProps<"/projets/[slug]">) {
   return (
-    <article className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-8 md:py-20">
+    <article className={cn(containerClass, "pt-[72px] pb-6")}>
       <Link
         href="/projets"
         className="inline-flex min-h-11 items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
@@ -63,7 +65,7 @@ async function ProjectDetails({ params }: Pick<PageProps<"/projets/[slug]">, "pa
           <Badge variant="secondary">{projectTypeLabels[project.type]}</Badge>
           <span className="font-mono text-xs">{project.year}</span>
         </div>
-        <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
+        <h1 className="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
           {project.title}
         </h1>
         <p className="mt-3 text-lg text-muted-foreground">{project.summary}</p>

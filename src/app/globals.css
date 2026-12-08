@@ -10,8 +10,21 @@
   --color-foreground: var(--foreground);
   --color-brand: var(--brand);
   --color-success: var(--success);
+  --color-subtle: var(--subtle);
+  --color-skill: var(--skill);
+  --color-faint: var(--faint);
+  --color-soft-foreground: var(--soft-foreground);
+  --color-border-strong: var(--border-strong);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-ink-muted: var(--brand-ink-muted);
+  --color-inverse-hover: var(--inverse-hover);
+  --color-cal-0: var(--cal-0);
+  --color-cal-1: var(--cal-1);
+  --color-cal-2: var(--cal-2);
+  --color-scrim: var(--scrim);
+  --color-on-scrim: var(--on-scrim);
   --font-sans: var(--font-inter);
-  --font-mono: var(--font-geist-mono);
+  --font-mono: var(--font-jetbrains-mono);
   --font-heading: var(--font-inter);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -72,6 +85,20 @@
   --ring: #4F46E5;
   --brand: #4F46E5;
   --success: #047857;
+  /* Tokens de la maquette (thème sombre = valeurs de la maquette). */
+  --subtle: #ECEEF2;
+  --skill: #2A303B;
+  --faint: #6B7280;
+  --soft-foreground: #3F4652;
+  --border-strong: #CDD1D9;
+  --brand-ink: #312E81;
+  --brand-ink-muted: #4338CA;
+  --inverse-hover: #262A33;
+  --cal-0: #ECEEF2;
+  --cal-1: #C7D2FE;
+  --cal-2: #A5B4FC;
+  --scrim: #000000;
+  --on-scrim: #FFFFFF;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -109,6 +136,20 @@
   --ring: #818CF8;
   --brand: #818CF8;
   --success: #A7F3D0;
+  --subtle: #1A1E27;
+  --skill: #D5DAE3;
+  /* #5E6676 dans la maquette (3,3:1) : relevé à #788091 pour le contraste AA. */
+  --faint: #788091;
+  --soft-foreground: #B8C0CE;
+  --border-strong: #2E3546;
+  --brand-ink: #E0E7FF;
+  --brand-ink-muted: #A5B4FC;
+  --inverse-hover: #FFFFFF;
+  --cal-0: #191D26;
+  --cal-1: #2B2F6B;
+  --cal-2: #4F55C9;
+  --scrim: #000000;
+  --on-scrim: #FFFFFF;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -129,7 +170,8 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    /* La maquette garde la hauteur de ligne par défaut du navigateur (normal). */
+    @apply bg-background leading-[normal] text-foreground;
   }
   button:not(:disabled), [role="button"]:not(:disabled) {
     cursor: pointer;
@@ -140,16 +182,17 @@
 }
 
 @layer components {
+  /* Badges de rôle : valeurs exactes de la maquette en sombre (.r-speaker, .r-hack, .r-bene, .r-part). */
   .badge-speaker {
-    @apply bg-pink-500/15 text-pink-800 dark:text-pink-300;
+    @apply bg-pink-500/15 text-pink-800 dark:bg-[rgba(244,114,182,0.14)] dark:text-[#F9A8D4];
   }
   .badge-hackathon {
-    @apply bg-amber-500/15 text-amber-800 dark:text-amber-300;
+    @apply bg-amber-500/15 text-amber-800 dark:bg-[rgba(251,191,36,0.14)] dark:text-[#FCD34D];
   }
   .badge-bénévole {
-    @apply bg-emerald-500/15 text-emerald-800 dark:text-emerald-300;
+    @apply bg-emerald-500/15 text-emerald-800 dark:bg-[rgba(52,211,153,0.14)] dark:text-[#6EE7B7];
   }
   .badge-participant {
-    @apply bg-slate-500/15 text-slate-700 dark:text-slate-300;
+    @apply bg-slate-500/15 text-slate-700 dark:bg-[rgba(148,163,184,0.14)] dark:text-[#CBD5E1];
   }
 }

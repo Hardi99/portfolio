@@ -6,6 +6,8 @@ import { Eyebrow } from "@/components/eyebrow";
 import { ProjectCard } from "@/components/projects/project-card";
 import { ProjectExplorer } from "@/components/projects/project-explorer";
 import { allTechs, projects } from "@/content/projects";
+import { containerClass } from "@/components/ui/styles";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Projets",
@@ -15,13 +17,13 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 py-16 sm:px-8 md:py-20">
+    <div className={cn(containerClass, "pt-[72px] pb-6")}>
       <Eyebrow>Réalisations</Eyebrow>
-      <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Projets</h1>
-      <p className="mt-3 max-w-2xl text-muted-foreground">
+      <h1 className="mt-2.5 text-[30px] leading-[1.15] font-semibold tracking-[-0.03em] text-foreground">Projets</h1>
+      <p className="mt-2.5 max-w-[600px] text-[15px] leading-[1.7] text-muted-foreground">
         Filtre par type de projet ou par technologie.
       </p>
-      <div className="mt-10">
+      <div className="mt-7">
         {/* Les filtres lisent l'URL côté client. En attendant, la liste complète
             est rendue en HTML statique (lisible par les moteurs de recherche). */}
         <Suspense fallback={<StaticProjectList />}>
@@ -36,7 +38,7 @@ export default function ProjectsPage() {
 
 function StaticProjectList() {
   return (
-    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="grid gap-3.5 sm:grid-cols-2">
       {projects.map((project) => (
         <li key={project.slug}>
           <ProjectCard project={project} />

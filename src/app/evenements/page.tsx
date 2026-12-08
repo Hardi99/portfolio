@@ -8,6 +8,8 @@ import { EventsExplorer } from "@/components/events/events-explorer";
 import { events } from "@/content/events";
 import { countByInvolvement, sortEventsByRecent } from "@/content/stats";
 import { getNow } from "@/lib/now";
+import { containerClass } from "@/components/ui/styles";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Événements",
@@ -18,12 +20,12 @@ export const metadata: Metadata = {
 export default async function EventsPage() {
   const sorted = sortEventsByRecent(events);
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 py-16 sm:px-8">
-      <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Événements</h1>
-      <div className="mt-10">
+    <div className={cn(containerClass, "pt-[72px] pb-6")}>
+      <h1 className="text-[30px] leading-[1.15] font-semibold tracking-[-0.03em] text-foreground">Événements</h1>
+      <div className="mt-[26px]">
         <EngagementCalendar events={events} now={await getNow()} />
       </div>
-      <div className="mt-12">
+      <div className="mt-[26px]">
         {/* Le filtre lit l'URL côté client. En attendant, la liste complète
             est rendue en HTML statique. */}
         <Suspense fallback={<StaticEventList events={sorted} />}>
@@ -38,7 +40,7 @@ export default async function EventsPage() {
 
 function StaticEventList({ events: list }: { events: typeof events }) {
   return (
-    <ul className="grid gap-4 sm:grid-cols-2">
+    <ul className="grid gap-3.5 sm:grid-cols-2 md:grid-cols-3">
       {list.map((event) => (
         <li key={event.slug}>
           <EventCard event={event} />
