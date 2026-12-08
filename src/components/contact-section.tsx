@@ -1,25 +1,23 @@
 import { ContactForm } from "@/components/contact-form";
 import { Eyebrow } from "@/components/eyebrow";
+import { h2Class, leadClass } from "@/components/ui/styles";
 import { site } from "@/lib/site";
 
-const linkClass =
-  "inline-flex min-h-11 items-center underline underline-offset-4 hover:text-foreground";
+// `.links a` : 14 px, couleur du texte, accent au survol. Les liens sont espacés de plus de
+// 24 px de centre à centre (exception d'espacement du critère 2.5.8).
+const linkClass = "text-foreground hover:text-brand";
 
+// `.contact` de la maquette : 1fr / 1,1fr, 40 px d'écart, alignées en haut.
 export function ContactSection() {
   return (
-    <div className="grid gap-10 md:grid-cols-[1fr_1.1fr]">
+    <div className="grid items-start gap-10 md:grid-cols-[1fr_1.1fr]">
       <div>
         <Eyebrow>04 · Contact</Eyebrow>
-        <h2
-          id="contact-title"
-          className="mt-2.5 text-2xl leading-tight font-semibold tracking-[-0.03em] sm:text-[1.875rem]"
-        >
+        <h2 id="contact-title" className={h2Class}>
           On se croise au prochain meetup ?
         </h2>
-        <p className="mt-3 text-muted-foreground">
-          Ou écris-moi directement : poste, mission ou invitation à parler.
-        </p>
-        <ul className="mt-6 flex flex-col text-sm">
+        <p className={leadClass}>Ou écris-moi directement : poste, mission ou invitation à parler.</p>
+        <ul className="mt-[22px] grid gap-2.5 text-[14px]">
           <li>
             <a href={site.links.github} className={linkClass}>
               GitHub ↗
@@ -37,7 +35,7 @@ export function ContactSection() {
           </li>
         </ul>
       </div>
-      <div className="rounded-xl border bg-card p-6">
+      <div className="rounded-[12px] border border-border bg-card p-5">
         <ContactForm />
       </div>
     </div>
