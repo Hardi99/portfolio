@@ -8,6 +8,11 @@ export const projectTypeLabels: Record<ProjectType, string> = {
   data: "Data",
 };
 
+export const skillDomains = ["front", "back", "data", "outils"] as const;
+export type SkillDomain = (typeof skillDomains)[number];
+
+export type Skill = { name: string; domain: SkillDomain };
+
 export type ProjectLinks = {
   demo?: string;
   repo?: string;
@@ -29,6 +34,8 @@ export type Project = {
   links: ProjectLinks;
   /** Chemin dans public/ (ex. /projects/mon-projet.png). */
   image?: string;
+  /** Résultat concret du projet, en une phrase. */
+  outcome?: string;
 };
 
 export type TimelineEntry = {
@@ -42,13 +49,31 @@ export type TimelineEntry = {
   highlights: string[];
 };
 
-export type EventRole = "participant" | "bénévole" | "speaker" | "organisateur";
+export const involvements = ["speaker", "hackathon", "bénévole", "participant"] as const;
+export type Involvement = (typeof involvements)[number];
+
+export const involvementLabels: Record<Involvement, string> = {
+  speaker: "Speaker",
+  hackathon: "Hackathon",
+  bénévole: "Bénévole",
+  participant: "Participant",
+};
 
 export type TechEvent = {
+  /** Nom du dossier de photos dans public/events/ et identifiant stable. */
+  slug: string;
   name: string;
   /** Format AAAA-MM-JJ. */
   date: string;
-  role: EventRole;
-  location?: string;
+  city: string;
+  involvement: Involvement;
+  /** Résultat ou récompense (ex. « 2e place »). */
+  result?: string;
+  description: string;
+  /** Ce que j'en retiens. */
+  takeaway?: string;
+  link?: { label: string; href: string };
+  /** Affiché en priorité sur l'accueil. */
+  featured?: boolean;
   photos: { src: string; alt: string }[];
 };

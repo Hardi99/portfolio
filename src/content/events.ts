@@ -1,12 +1,100 @@
 import type { TechEvent } from "./types";
 
-// Événements d'exemple : à remplacer. Les photos vont dans public/events/.
+// Événements fictifs : à remplacer par les vrais. Les photos vont dans
+// public/events/<slug>/ ; les images _placeholder servent en attendant.
+const photo = (n: 1 | 2 | 3, alt: string) => ({
+  src: `/events/_placeholder/${n}.jpg`,
+  alt,
+});
+
 export const events: TechEvent[] = [
   {
-    name: "Exemple de meetup tech",
-    date: "2026-03-12",
-    role: "participant",
-    location: "Ville",
+    slug: "meetup-react-lyon",
+    name: "Meetup React Lyon",
+    date: "2024-03-14",
+    city: "Lyon",
+    involvement: "participant",
+    description: "Soirée de talks sur les Server Components et les retours d'expérience.",
+    takeaway: "Les échanges après les talks valent autant que les talks eux-mêmes.",
+    photos: [photo(1, "Salle du meetup avant le premier talk")],
+  },
+  {
+    slug: "hackathon-civic-tech",
+    name: "Hackathon Civic Tech",
+    date: "2024-10-19",
+    city: "Paris",
+    involvement: "hackathon",
+    result: "2e place",
+    description: "48 heures pour prototyper un outil de suivi des démarches administratives.",
+    takeaway: "Cadrer le périmètre dès la première heure change tout.",
+    link: { label: "Voir le projet", href: "https://example.com" },
+    featured: true,
+    photos: [
+      photo(2, "Équipe au travail pendant le hackathon"),
+      photo(3, "Présentation finale devant le jury"),
+    ],
+  },
+  {
+    slug: "devfest-nantes",
+    name: "DevFest Nantes",
+    date: "2025-01-25",
+    city: "Nantes",
+    involvement: "bénévole",
+    description: "Accueil des participants et aide logistique sur deux jours de conférences.",
+    photos: [photo(1, "Stand d'accueil du DevFest")],
+  },
+  {
+    slug: "conference-accessibilite",
+    name: "Conférence Accessibilité Numérique",
+    date: "2025-04-08",
+    city: "Toulouse",
+    involvement: "speaker",
+    description: "Talk de 25 minutes sur l'accessibilité au clavier dans une application React.",
+    takeaway: "Une démonstration au clavier convainc plus qu'une checklist.",
+    link: { label: "Voir les slides", href: "https://example.com" },
+    featured: true,
+    photos: [
+      photo(3, "Sur scène pendant le talk"),
+      photo(1, "Questions de la salle"),
+      photo(2, "Diaporama projeté"),
+    ],
+  },
+  {
+    slug: "meetup-data-engineering",
+    name: "Meetup Data Engineering",
+    date: "2025-06-12",
+    city: "Paris",
+    involvement: "participant",
+    description: "Retours sur dbt et la qualité des données en production.",
     photos: [],
+  },
+  {
+    slug: "hackathon-ia-sante",
+    name: "Hackathon IA & Santé",
+    date: "2025-11-15",
+    city: "Lille",
+    involvement: "hackathon",
+    result: "Prix du public",
+    description: "Prototype d'assistant de tri de comptes rendus médicaux anonymisés.",
+    photos: [photo(2, "Démo du prototype")],
+  },
+  {
+    slug: "meetup-nextjs-paris",
+    name: "Meetup Next.js Paris",
+    date: "2026-02-05",
+    city: "Paris",
+    involvement: "speaker",
+    result: "Lightning talk",
+    description: "Cinq minutes sur le cache et les composants asynchrones.",
+    photos: [photo(1, "Lightning talk sur scène")],
+  },
+  {
+    slug: "forum-dev-bordeaux",
+    name: "Forum du développement web",
+    date: "2026-09-24",
+    city: "Bordeaux",
+    involvement: "bénévole",
+    description: "Animation d'un atelier d'initiation au code pour des lycéens.",
+    photos: [photo(3, "Atelier avec des lycéens")],
   },
 ];

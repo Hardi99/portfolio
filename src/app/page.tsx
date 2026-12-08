@@ -67,11 +67,11 @@ export default function Home() {
         </p>
         <ul className="mt-8 grid gap-4 sm:grid-cols-2">
           {events.map((event) => (
-            <li key={`${event.date}-${event.name}`} className="rounded-xl border p-4">
+            <li key={event.slug} className="rounded-xl border p-4">
               <p className="font-medium">{event.name}</p>
               <p className="text-sm text-muted-foreground">
-                {event.date} · {event.role}
-                {event.location && ` · ${event.location}`}
+                {event.date} · {event.involvement}
+                {` · ${event.city}`}
               </p>
             </li>
           ))}
