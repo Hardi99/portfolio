@@ -45,7 +45,7 @@ On n'ajoute aucun effet décoratif qui ne serve pas l'un des deux messages.
   - Ils sont **calculés à partir des données**, jamais saisis en dur.
   - Le comptage animé (0 → n) se joue à l'entrée dans l'écran.
   - Avec `prefers-reduced-motion`, la valeur finale s'affiche directement.
-- **Typed.js** (souhaité dans les user stories) : **question ouverte**. On peut l'utiliser pour faire défiler 3 ou 4 domaines dans la phrase d'introduction (« … des interfaces / des API / des plugins Figma »). Le texte complet doit alors être lisible par les lecteurs d'écran, et le texte reste fixe avec `prefers-reduced-motion`. La maquette validée ne l'utilise pas.
+- **Pas de Typed.js** (décision du 2026-12-08). La dépendance `typed.js` est retirée du projet.
 
 ### 3.2 Compétences (`#competences`)
 
