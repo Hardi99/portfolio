@@ -111,4 +111,18 @@ describe("SkillExplorer", () => {
       "/projets?tech=c%23",
     );
   });
+
+  test("compétence prouvée par un projet non affiché : « aucun projet mis en avant » et lien /projets", async () => {
+    const user = userEvent.setup();
+    // Seul le projet « a » est mis en avant ; « Python » est prouvée par « c » (non affiché).
+    render(<SkillExplorer groups={groups} projects={[projects[0]]} />);
+    await user.click(screen.getByRole("button", { name: /Python/ }));
+    expect(screen.getByRole("status")).toHaveTextContent("Python · aucun projet mis en avant");
+    expect(screen.getByRole("link", { name: /Voir sur la page projets/ })).toHaveAttribute(
+      "href",
+      "/projets?tech=python",
+    );
+    expect(screen.queryByTestId("project-c")).toBeNull();
+    expect(screen.getByTestId("project-a")).toHaveAttribute("data-state", "dim");
+  });
 });

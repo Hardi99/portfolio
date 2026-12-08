@@ -125,9 +125,29 @@ describe("EngagementCalendar", () => {
       />,
     );
     const cell = screen.getByRole("button", { name: /^mars 2025/ });
-    expect(cell).toHaveClass("min-h-6", "min-w-6", "bg-brand", "text-background");
+    expect(cell).toHaveClass("min-h-6", "sm:min-w-6", "bg-brand", "text-background");
     expect(screen.getByRole("button", { name: "avril 2025 : aucun événement" })).toHaveClass(
       "text-foreground",
     );
+  });
+
+  test("le survol met à jour l'affichage mais pas l'annonce", async () => {
+    const user = userEvent.setup();
+    render(<EngagementCalendar events={[ev("2025-03-10", "participant", { name: "React Paris" })]} now={{ year: 2025, month: 11 }} />);
+    await user.hover(screen.getByRole("button", { name: /^mars 2025/ }));
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Survole ou sélectionne un mois pour voir ses événements.",
+    );
+    expect(screen.getByText("mars 2025", { selector: "b" })).toBeInTheDocument();
+    await user.unhover(screen.getByRole("button", { name: /^mars 2025/ }));
+    expect(screen.queryByText("mars 2025", { selector: "b" })).toBeNull();
+  });
+
+  test("mois avec événement : point visible sous `sm` (indice non coloré)", () => {
+    render(<EngagementCalendar events={[ev("2025-03-10", "participant")]} now={{ year: 2025, month: 11 }} />);
+    const dot = (name: RegExp) =>
+      screen.getByRole("button", { name }).querySelector("span.rounded-full");
+    expect(dot(/^mars 2025/)).toHaveClass("sm:hidden");
+    expect(dot(/^avril 2025/)).toBeNull();
   });
 });

@@ -39,6 +39,19 @@ function cellLabel(cell: MonthCell) {
   return `${head} : ${n} événement${n > 1 ? "s" : ""}, ${joinNames(names)}`;
 }
 
+type Detail = { head: string; names: string[] };
+
+function DetailText({ detail }: { detail: Detail | null }) {
+  return detail === null ? (
+    "Survole ou sélectionne un mois pour voir ses événements."
+  ) : (
+    <>
+      <b className="font-medium text-foreground">{detail.head}</b>
+      {detail.names.map((name) => ` · ${name}`).join("")}
+    </>
+  );
+}
+
 type Props = {
   events: TechEvent[];
   now: { year: number; month: number };
@@ -46,15 +59,21 @@ type Props = {
 
 export function EngagementCalendar({ events, now }: Props) {
   const { years, cells } = eventsByMonth(events, now);
-  const [detail, setDetail] = useState<{ head: string; names: string[] } | null>(null);
+  // `detail` (focus ou clic) est annoncé ; `hover` n'agit que sur l'affichage.
+  const [detail, setDetail] = useState<Detail | null>(null);
+  const [hover, setHover] = useState<Detail | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
 
-  const show = (cell: MonthCell) =>
-    setDetail({ head: monthLabel(cell), names: cell.events.map((e) => e.name) });
+  const toDetail = (cell: MonthCell): Detail => ({
+    head: monthLabel(cell),
+    names: cell.events.map((e) => e.name),
+  });
+  const show = (cell: MonthCell) => setDetail(toDetail(cell));
   const select = (cell: MonthCell) => {
     setSelected(`${cell.year}-${cell.month}`);
     show(cell);
   };
+  const visible = hover ?? detail;
 
   const total = events.length;
 
@@ -63,12 +82,14 @@ export function EngagementCalendar({ events, now }: Props) {
     <div
       role="group"
       aria-label="Calendrier des événements"
-      className="rounded-[12px] border border-border bg-card p-5"
+      className="rounded-[12px] border border-border bg-card p-4 sm:p-5"
     >
       {/* La marge négative laisse la place au contour de focus sans décaler la grille. */}
       <div className="-m-1 overflow-x-auto p-1">
-        <div className="grid min-w-[404px] grid-cols-[44px_repeat(12,minmax(24px,1fr))] items-center gap-1.5">
-          <span aria-hidden="true" />
+        {/* Mobile : 12 colonnes, l'année sur sa propre ligne, écart de 4 px (pas de 24 px
+            minimum entre cases : exception d'espacement du critère 2.5.8). Dès `sm` : la grille de la maquette. */}
+        <div className="grid grid-cols-12 items-center gap-1 sm:min-w-[404px] sm:grid-cols-[44px_repeat(12,minmax(24px,1fr))] sm:gap-1.5">
+          <span aria-hidden="true" className="hidden sm:block" />
           {INITIALS.map((initial, i) => (
             <span
               key={i}
@@ -85,6 +106,8 @@ export function EngagementCalendar({ events, now }: Props) {
               cells={cells.filter((c) => c.year === year)}
               selected={selected}
               onShow={show}
+              onHover={setHover}
+              toDetail={toDetail}
               onSelect={select}
             />
           ))}
@@ -113,20 +136,16 @@ export function EngagementCalendar({ events, now }: Props) {
         </div>
       </div>
 
-      <p
-        role="status"
-        aria-live="polite"
-        className="mt-3.5 min-h-11 border-t border-border pt-3.5 text-[13.5px] text-muted-foreground"
-      >
-        {detail === null ? (
-          "Survole ou sélectionne un mois pour voir ses événements."
-        ) : (
-          <>
-            <b className="font-medium text-foreground">{detail.head}</b>
-            {detail.names.map((name) => ` · ${name}`).join("")}
-          </>
-        )}
-      </p>
+      <div className="mt-3.5 min-h-11 border-t border-border pt-3.5 text-[13.5px] text-muted-foreground">
+        {/* Affichage : suit aussi le survol. */}
+        <p aria-hidden="true">
+          <DetailText detail={visible} />
+        </p>
+        {/* Annonce : uniquement focus et clic. */}
+        <p role="status" aria-live="polite" className="sr-only">
+          <DetailText detail={detail} />
+        </p>
+      </div>
     </div>
   );
 }
@@ -136,19 +155,23 @@ function YearRow({
   cells,
   selected,
   onShow,
+  onHover,
+  toDetail,
   onSelect,
 }: {
   year: number;
   cells: MonthCell[];
   selected: string | null;
   onShow: (cell: MonthCell) => void;
+  onHover: (detail: Detail | null) => void;
+  toDetail: (cell: MonthCell) => Detail;
   onSelect: (cell: MonthCell) => void;
 }) {
   return (
     <>
-      <span className="font-mono text-[11px] text-faint">{year}</span>
+      <span className="col-span-full font-mono text-[11px] text-faint sm:col-span-1">{year}</span>
       {cells.map((cell) => {
-        const base = `flex aspect-[1.6] min-h-6 min-w-6 items-center justify-center rounded-[5px] font-mono text-[10px] font-medium ${LEVEL_CLASS[cell.level]} ${LEVEL_TEXT[cell.level]}`;
+        const base = `flex aspect-[1.6] min-h-6 min-w-0 items-center sm:min-w-6 justify-center rounded-[5px] font-mono text-[10px] font-medium ${LEVEL_CLASS[cell.level]} ${LEVEL_TEXT[cell.level]}`;
         if (cell.future && cell.events.length === 0) {
           return <span key={cell.month} aria-hidden="true" className={base} />;
         }
@@ -158,7 +181,8 @@ function YearRow({
             key={cell.month}
             type="button"
             aria-label={cellLabel(cell)}
-            onMouseEnter={() => onShow(cell)}
+            onMouseEnter={() => onHover(toDetail(cell))}
+            onMouseLeave={() => onHover(null)}
             onFocus={() => onShow(cell)}
             onClick={() => onSelect(cell)}
             className={cn(
@@ -168,6 +192,10 @@ function YearRow({
               isSelected && "outline-foreground",
             )}
           >
+            {/* Mobile : un point (indice non coloré, critère 1.4.11) ; dès `sm` : le nombre. */}
+            {cell.events.length > 0 ? (
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-current sm:hidden" />
+            ) : null}
             <span aria-hidden="true" className="hidden sm:inline">
               {cell.events.length > 0 ? cell.events.length : ""}
             </span>

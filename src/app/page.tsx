@@ -16,11 +16,10 @@ import {
   sectionClass,
 } from "@/components/ui/styles";
 import { events } from "@/content/events";
-import { projects } from "@/content/projects";
+import { featuredProjects, projects } from "@/content/projects";
 import { skills } from "@/content/skills";
 import {
   countByInvolvement,
-  homeEvents,
   homeStats,
   skillGroups,
 } from "@/content/stats";
@@ -42,7 +41,10 @@ export default async function Home() {
             Pas de barres de niveau : clique sur une compétence pour voir les projets où je l&apos;ai
             utilisée.
           </p>
-          <SkillExplorer groups={skillGroups(skills, projects)} projects={projects} />
+          <SkillExplorer
+            groups={skillGroups(skills, projects)}
+            projects={featuredProjects.slice(0, 4)}
+          />
           <p className="mt-4">
             <Link href="/projets" className={btnSecondaryClass}>
               Tous les projets →
@@ -65,7 +67,7 @@ export default async function Home() {
             <EngagementCalendar events={events} now={now} />
           </div>
           <div className="mt-[26px]">
-            <EventGalleryLocal events={homeEvents(events)} counts={countByInvolvement(events)} />
+            <EventGalleryLocal events={events} counts={countByInvolvement(events)} limit={6} />
           </div>
           <p className="mt-4">
             <Link href="/evenements" className={btnSecondaryClass}>

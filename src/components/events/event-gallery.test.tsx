@@ -71,4 +71,34 @@ describe("EventGallery", () => {
     expect(screen.getByRole("button", { name: "Fermer" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Close" })).toBeNull();
   });
+
+  test("accueil : les compteurs correspondent aux cartes affichées (limite de 6)", async () => {
+    const user = userEvent.setup();
+    const many: TechEvent[] = [
+      ...Array.from({ length: 8 }, (_, i) => ev(`2025-0${i + 1}-01`, "participant")),
+      ev("2024-01-01", "bénévole"),
+      ev("2024-02-01", "bénévole"),
+      ev("2024-03-01", "speaker"),
+    ];
+    const counts = countByInvolvement(many);
+    render(<EventGalleryLocal events={many} counts={counts} limit={6} />);
+    for (const [name, value] of [
+      ["Tous", counts.all],
+      ["Participant", counts.participant],
+      ["Bénévole", counts["bénévole"]],
+      ["Speaker", counts.speaker],
+    ] as const) {
+      await user.click(screen.getByRole("button", { name: `${name} ${value}` }));
+      expect(screen.queryAllByRole("article")).toHaveLength(Math.min(value, 6));
+    }
+    expect(counts.all).toBeGreaterThan(6);
+    expect(screen.getByRole("status")).toHaveTextContent("1 événement affiché");
+  });
+
+  test("sans limite : toute la liste, annonce au pluriel hors de la grille", () => {
+    render(<EventGalleryLocal events={list} counts={countByInvolvement(list)} />);
+    expect(screen.getByRole("status")).toHaveTextContent("3 événements affichés");
+    expect(screen.getByRole("group", { name: "Filtrer par implication" })).toBeInTheDocument();
+    expect(document.querySelector("[aria-live]")).toBeNull();
+  });
 });

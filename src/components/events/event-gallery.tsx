@@ -1,24 +1,15 @@
 "use client";
 
-import Lightbox from "yet-another-react-lightbox";
-import "yet-another-react-lightbox/styles.css";
+import dynamic from "next/dynamic";
 import { useState } from "react";
 
+import { homeEvents } from "@/content/stats";
 import { involvementLabels, involvements, type Involvement, type TechEvent } from "@/content/types";
 import { chipClass, chipCountClass } from "@/components/ui/styles";
 
 import { EventCard } from "./event-card";
 
-const lightboxLabels = {
-  Previous: "Photo précédente",
-  Next: "Photo suivante",
-  Close: "Fermer",
-  Slide: "photo",
-  Carousel: "carrousel",
-  Lightbox: "Galerie photo",
-  "Photo gallery": "Galerie photo",
-  "{index} of {total}": "{index} sur {total}",
-};
+const EventLightbox = dynamic(() => import("./event-lightbox"), { ssr: false });
 
 type Filter = Involvement | "all";
 type Counts = Record<Filter, number>;
@@ -28,17 +19,22 @@ export function EventGallery({
   filter,
   onFilterChange,
   counts,
+  limit,
 }: {
   events: TechEvent[];
   filter: Filter;
   onFilterChange: (f: Filter) => void;
   counts: Counts;
+  /** Nombre maximal de cartes (accueil) : le filtre agit sur toute la liste, puis on tronque. */
+  limit?: number;
 }) {
-  const [lightbox, setLightbox] = useState<{ open: boolean; slides: { src: string; alt: string }[] }>({
-    open: false,
-    slides: [],
-  });
-  const shown = filter === "all" ? events : events.filter((e) => e.involvement === filter);
+  const [lightbox, setLightbox] = useState<{
+    opened: boolean;
+    open: boolean;
+    slides: { src: string; alt: string }[];
+  }>({ opened: false, open: false, slides: [] });
+  const filtered = filter === "all" ? events : events.filter((e) => e.involvement === filter);
+  const shown = limit === undefined ? filtered : homeEvents(filtered, limit);
   const chips: { value: Filter; label: string }[] = [
     { value: "all", label: "Tous" },
     ...involvements.map((value) => ({ value, label: involvementLabels[value] })),
@@ -47,7 +43,7 @@ export function EventGallery({
   return (
     <div>
       {/* `.roles` puis `.events` (3 colonnes, 14 px d'écart). */}
-      <div className="flex flex-wrap gap-1.5">
+      <div role="group" aria-label="Filtrer par implication" className="flex flex-wrap gap-1.5">
         {chips.map(({ value, label }) => {
           const pressed = filter === value;
           return (
@@ -64,7 +60,12 @@ export function EventGallery({
         })}
       </div>
 
-      <div aria-live="polite" className="mt-3.5">
+      {/* L'annonce se limite à ce message : la grille n'est pas une zone live. */}
+      <p role="status" className="sr-only">
+        {shown.length} événement{shown.length > 1 ? "s" : ""} affiché{shown.length > 1 ? "s" : ""}
+      </p>
+
+      <div className="mt-3.5">
         {shown.length === 0 ? (
           <p className="text-[13px] text-muted-foreground">
             Aucun événement de ce type pour l&apos;instant.
@@ -75,24 +76,41 @@ export function EventGallery({
               <EventCard
                 key={event.slug}
                 event={event}
-                onOpenPhotos={() => setLightbox({ open: true, slides: event.photos })}
+                onOpenPhotos={() => setLightbox({ opened: true, open: true, slides: event.photos })}
               />
             ))}
           </div>
         )}
       </div>
 
-      <Lightbox
-        open={lightbox.open}
-        close={() => setLightbox((s) => ({ ...s, open: false }))}
-        slides={lightbox.slides}
-        labels={lightboxLabels}
-      />
+      {lightbox.opened ? (
+        <EventLightbox
+          open={lightbox.open}
+          close={() => setLightbox((s) => ({ ...s, open: false }))}
+          slides={lightbox.slides}
+        />
+      ) : null}
     </div>
   );
 }
 
-export function EventGalleryLocal({ events, counts }: { events: TechEvent[]; counts: Counts }) {
+export function EventGalleryLocal({
+  events,
+  counts,
+  limit,
+}: {
+  events: TechEvent[];
+  counts: Counts;
+  limit?: number;
+}) {
   const [filter, setFilter] = useState<Filter>("all");
-  return <EventGallery events={events} filter={filter} onFilterChange={setFilter} counts={counts} />;
+  return (
+    <EventGallery
+      events={events}
+      filter={filter}
+      onFilterChange={setFilter}
+      counts={counts}
+      limit={limit}
+    />
+  );
 }
