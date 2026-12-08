@@ -2,8 +2,7 @@
 
 import { parseAsStringLiteral, useQueryState } from "nuqs";
 
-import { involvements, type TechEvent } from "@/content/types";
-import type { Involvement } from "@/content/types";
+import { involvements, type Involvement, type TechEvent } from "@/content/types";
 
 import { EventGallery } from "./event-gallery";
 

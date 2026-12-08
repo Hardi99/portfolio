@@ -28,9 +28,7 @@ export default async function Home() {
   const now = await getNow();
   return (
     <div className="mx-auto w-full max-w-5xl px-4 sm:px-8">
-      <Reveal>
-        <Hero stats={homeStats(projects, events, skills)} />
-      </Reveal>
+      <Hero stats={homeStats(projects, events, skills)} />
 
       <section id="competences" aria-labelledby="competences-title" className={sectionClass}>
         <Reveal>

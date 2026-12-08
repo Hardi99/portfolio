@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   description: "Meetups, conférences, hackathons et bénévolat auxquels Hardi participe.",
 };
 
+// La page reste statique uniquement parce que getNow utilise "use cache".
 export default async function EventsPage() {
   const sorted = sortEventsByRecent(events);
   return (
