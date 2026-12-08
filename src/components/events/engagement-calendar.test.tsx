@@ -108,4 +108,22 @@ describe("EngagementCalendar", () => {
     render(<EngagementCalendar events={[]} now={{ year: 2026, month: 3 }} />);
     expect(screen.getByText("Aucun événement pour l'instant")).toBeInTheDocument();
   });
+
+  test("cases d'au moins 24 px et texte lisible sur les niveaux pleins", () => {
+    render(
+      <EngagementCalendar
+        events={[
+          ev("2025-03-10", "participant"),
+          ev("2025-03-11", "participant"),
+          ev("2025-03-12", "participant"),
+        ]}
+        now={{ year: 2025, month: 11 }}
+      />,
+    );
+    const cell = screen.getByRole("button", { name: /^mars 2025/ });
+    expect(cell).toHaveClass("min-h-6", "min-w-6", "bg-brand", "text-background");
+    expect(screen.getByRole("button", { name: "avril 2025 : aucun événement" })).toHaveClass(
+      "text-foreground",
+    );
+  });
 });
