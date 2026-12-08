@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { ActiveSectionNav } from "@/components/active-section-nav";
 import { MobileMenu } from "@/components/mobile-menu";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { navigation, site } from "@/lib/site";
@@ -16,15 +17,7 @@ export function SiteHeader() {
         </Link>
 
         <nav aria-label="Navigation principale" className="hidden sm:block">
-          <ul className="flex items-center gap-4 text-sm">
-            {navigation.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className={linkClass}>
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <ActiveSectionNav items={navigation} />
         </nav>
 
         <ThemeToggle />

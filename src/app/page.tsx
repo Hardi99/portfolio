@@ -2,11 +2,10 @@ import Link from "next/link";
 
 import { ContactForm } from "@/components/contact-form";
 import { ProjectCard } from "@/components/projects/project-card";
-import { Timeline } from "@/components/timeline";
+import { CareerList } from "@/components/career-list";
 import { buttonVariants } from "@/components/ui/button";
 import { events } from "@/content/events";
 import { featuredProjects } from "@/content/projects";
-import { education, experience } from "@/content/timeline";
 import { site } from "@/lib/site";
 
 export default function Home() {
@@ -51,9 +50,8 @@ export default function Home() {
         <h2 id="parcours-title" className="text-2xl font-semibold tracking-tight">
           Parcours
         </h2>
-        <div className="mt-8 grid gap-12 md:grid-cols-2">
-          <Timeline title="Expériences" entries={experience} />
-          <Timeline title="Formation" entries={education} />
+        <div className="mt-8">
+          <CareerList />
         </div>
       </section>
 

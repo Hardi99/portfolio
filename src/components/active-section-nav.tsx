@@ -1,0 +1,50 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+
+import { cn } from "@/lib/utils";
+
+type Item = { href: string; label: string };
+
+const linkClass =
+  "inline-flex min-h-11 items-center px-2 text-muted-foreground transition-colors hover:text-foreground";
+
+// Navigation bureau : met en avant la section visible (aria-current + text-foreground).
+export function ActiveSectionNav({ items }: { items: readonly Item[] }) {
+  const [active, setActive] = useState<string | null>(null);
+
+  useEffect(() => {
+    const sections = document.querySelectorAll<HTMLElement>("section[id]");
+    if (sections.length === 0) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        }
+      },
+      { rootMargin: "-40% 0px -55% 0px" },
+    );
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <ul className="flex items-center gap-4 text-sm">
+      {items.map((item) => {
+        const current = item.href.replace("/#", "") === active;
+        return (
+          <li key={item.href}>
+            <Link
+              href={item.href}
+              aria-current={current ? "true" : undefined}
+              className={cn(linkClass, current && "text-foreground")}
+            >
+              {item.label}
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}

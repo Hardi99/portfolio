@@ -6,6 +6,8 @@ export const site = {
   description:
     "Portfolio de Hardi, software engineer et développeur : projets, parcours et contact.",
   email: "contact@example.com",
+  city: "Paris",
+  cvUrl: "/cv.pdf",
   links: {
     github: "https://github.com",
     linkedin: "https://www.linkedin.com",
@@ -13,8 +15,8 @@ export const site = {
 } as const;
 
 export const navigation = [
-  { href: "/projets", label: "Projets" },
+  { href: "/#competences", label: "Compétences" },
+  { href: "/#communaute", label: "Communauté" },
   { href: "/#parcours", label: "Parcours" },
-  { href: "/#engagement", label: "Engagement" },
   { href: "/#contact", label: "Contact" },
 ] as const;
