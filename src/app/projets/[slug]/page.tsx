@@ -30,7 +30,7 @@ const linkLabels: Record<keyof ProjectLinks, string> = {
 
 export default function ProjectPage({ params }: PageProps<"/projets/[slug]">) {
   return (
-    <article className="mx-auto w-full max-w-3xl px-4 py-16">
+    <article className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-8 md:py-20">
       <Link
         href="/projets"
         className="inline-flex min-h-11 items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
@@ -61,12 +61,15 @@ async function ProjectDetails({ params }: Pick<PageProps<"/projets/[slug]">, "pa
       <header className="mt-6">
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
           <Badge variant="secondary">{projectTypeLabels[project.type]}</Badge>
-          <span>{project.year}</span>
+          <span className="font-mono text-xs">{project.year}</span>
         </div>
         <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
           {project.title}
         </h1>
         <p className="mt-3 text-lg text-muted-foreground">{project.summary}</p>
+        {project.outcome ? (
+          <p className="mt-2 text-base font-medium text-success">✓ {project.outcome}</p>
+        ) : null}
         <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Technologies">
           {project.techs.map((tech) => (
             <li key={tech}>
@@ -82,7 +85,7 @@ async function ProjectDetails({ params }: Pick<PageProps<"/projets/[slug]">, "pa
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-medium underline underline-offset-4 hover:text-muted-foreground"
+                  className="inline-flex min-h-11 items-center font-medium text-brand underline underline-offset-4 hover:text-foreground"
                 >
                   {linkLabels[kind]}
                 </a>
@@ -92,7 +95,7 @@ async function ProjectDetails({ params }: Pick<PageProps<"/projets/[slug]">, "pa
         )}
       </header>
 
-      <div className="prose prose-neutral mt-10 max-w-none dark:prose-invert">
+      <div className="prose prose-neutral mt-10 max-w-none dark:prose-invert prose-a:text-brand">
         <Content />
       </div>
     </>

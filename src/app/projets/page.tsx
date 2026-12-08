@@ -14,8 +14,9 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 py-16">
-      <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Projets</h1>
+    <div className="mx-auto w-full max-w-5xl px-4 py-16 sm:px-8 md:py-20">
+      <p className="font-mono text-xs uppercase tracking-widest text-brand">Réalisations</p>
+      <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Projets</h1>
       <p className="mt-3 max-w-2xl text-muted-foreground">
         Filtre par type de projet ou par technologie.
       </p>

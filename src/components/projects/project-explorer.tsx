@@ -4,9 +4,9 @@ import { AnimatePresence, motion } from "motion/react";
 import { parseAsString, parseAsStringLiteral, useQueryStates } from "nuqs";
 
 import { ProjectCard } from "@/components/projects/project-card";
-import { Button } from "@/components/ui/button";
 import { projectTypeLabels, projectTypes, type Project } from "@/content/types";
 import { techSlug } from "@/lib/tech";
+import { cn } from "@/lib/utils";
 
 const filterParsers = {
   tech: parseAsString,
@@ -27,6 +27,8 @@ export function ProjectExplorer({ projects, techs }: ProjectExplorerProps) {
       (!type || project.type === type) &&
       (!tech || project.techs.some((t) => techSlug(t) === tech)),
   );
+  // L'URL porte le slug ; ProjectCard compare le nom affiché.
+  const highlightTech = tech ? techs.find((t) => techSlug(t) === tech) : undefined;
   const availableTypes = projectTypes.filter((t) => projects.some((p) => p.type === t));
 
   return (
@@ -73,7 +75,7 @@ export function ProjectExplorer({ projects, techs }: ProjectExplorerProps) {
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.2 }}
             >
-              <ProjectCard project={project} />
+              <ProjectCard project={project} state="default" highlightTech={highlightTech} />
             </motion.li>
           ))}
         </AnimatePresence>
@@ -84,7 +86,7 @@ export function ProjectExplorer({ projects, techs }: ProjectExplorerProps) {
           Aucun projet ne correspond à ces filtres.{" "}
           <button
             type="button"
-            className="underline underline-offset-4 hover:text-foreground"
+            className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-foreground"
             onClick={() => setFilters({ tech: null, type: null })}
           >
             Tout afficher
@@ -98,7 +100,7 @@ export function ProjectExplorer({ projects, techs }: ProjectExplorerProps) {
 function FilterGroup({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div role="group" aria-label={label} className="flex flex-wrap items-center gap-2">
-      <span className="mr-1 text-sm font-medium text-muted-foreground">{label}</span>
+      <span className="mr-1 font-mono text-xs uppercase tracking-widest text-muted-foreground">{label}</span>
       {children}
     </div>
   );
@@ -114,13 +116,17 @@ function FilterButton({
   children: React.ReactNode;
 }) {
   return (
-    <Button
-      size="sm"
-      variant={active ? "default" : "outline"}
+    <button
+      type="button"
       aria-pressed={active}
       onClick={onClick}
+      className={cn(
+        "inline-flex min-h-11 items-center rounded-lg border border-border bg-card px-3 text-sm",
+        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+        active ? "bg-brand/15 ring-2 ring-brand/40" : "hover:bg-brand/15",
+      )}
     >
       {children}
-    </Button>
+    </button>
   );
 }
