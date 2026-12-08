@@ -3,6 +3,8 @@
 import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 
+import { cn } from "@/lib/utils";
+
 type RevealProps = {
   children: ReactNode;
   delay?: number;
@@ -17,21 +19,18 @@ const motionTags = {
 } as const;
 
 // Apparition au défilement (opacity + transform uniquement).
-// Avec prefers-reduced-motion, l'élément est rendu tel quel, sans animation.
+// Le même balisage est rendu côté serveur et client (pas de divergence
+// d'hydratation). Avec prefers-reduced-motion, le CSS neutralise le style
+// inline initial (opacity 0) et Motion n'anime pas : état final affiché.
 export function Reveal({ children, delay = 0, as = "div", className }: RevealProps) {
   const reduce = useReducedMotion();
-
-  if (reduce) {
-    const Tag = as;
-    return <Tag className={className}>{children}</Tag>;
-  }
-
   const MotionTag = motionTags[as];
+
   return (
     <MotionTag
-      className={className}
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      className={cn("motion-reduce:opacity-100! motion-reduce:transform-none!", className)}
+      initial={reduce ? false : { opacity: 0, y: 12 }}
+      whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.6, delay }}
     >
