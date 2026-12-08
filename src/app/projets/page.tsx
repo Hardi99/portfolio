@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { Suspense } from "react";
 
+import { Eyebrow } from "@/components/eyebrow";
 import { ProjectCard } from "@/components/projects/project-card";
 import { ProjectExplorer } from "@/components/projects/project-explorer";
 import { allTechs, projects } from "@/content/projects";
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <div className="mx-auto w-full max-w-5xl px-4 py-16 sm:px-8 md:py-20">
-      <p className="font-mono text-xs uppercase tracking-widest text-brand">Réalisations</p>
+      <Eyebrow>Réalisations</Eyebrow>
       <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Projets</h1>
       <p className="mt-3 max-w-2xl text-muted-foreground">
         Filtre par type de projet ou par technologie.

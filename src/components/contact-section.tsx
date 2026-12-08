@@ -1,4 +1,5 @@
 import { ContactForm } from "@/components/contact-form";
+import { Eyebrow } from "@/components/eyebrow";
 import { site } from "@/lib/site";
 
 const linkClass =
@@ -8,7 +9,11 @@ export function ContactSection() {
   return (
     <div className="grid gap-10 md:grid-cols-[1fr_1.1fr]">
       <div>
-        <h2 id="contact-title" className="text-2xl font-semibold tracking-tight">
+        <Eyebrow>04 · Contact</Eyebrow>
+        <h2
+          id="contact-title"
+          className="mt-2.5 text-2xl leading-tight font-semibold tracking-[-0.03em] sm:text-[1.875rem]"
+        >
           On se croise au prochain meetup ?
         </h2>
         <p className="mt-3 text-muted-foreground">

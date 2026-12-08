@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { CareerList } from "@/components/career-list";
 import { ContactSection } from "@/components/contact-section";
+import { Eyebrow } from "@/components/eyebrow";
 import { EngagementCalendar } from "@/components/events/engagement-calendar";
 import { EventGalleryLocal } from "@/components/events/event-gallery";
 import { Hero } from "@/components/home/hero";
@@ -19,8 +20,8 @@ import {
 import { getNow } from "@/lib/now";
 
 const sectionClass = "scroll-mt-20 py-16 md:py-20";
-const eyebrowClass = "font-mono text-sm text-muted-foreground";
-const h2Class = "mt-2 text-2xl font-semibold tracking-tight sm:text-3xl";
+const h2Class =
+  "mt-2.5 text-2xl leading-tight font-semibold tracking-[-0.03em] sm:text-[1.875rem]";
 const linkClass =
   "inline-flex min-h-11 items-center text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline";
 
@@ -32,7 +33,7 @@ export default async function Home() {
 
       <section id="competences" aria-labelledby="competences-title" className={sectionClass}>
         <Reveal>
-          <p className={eyebrowClass}>01 · Compétences</p>
+          <Eyebrow>01 · Compétences</Eyebrow>
           <h2 id="competences-title" className={h2Class}>
             Ce que je sais faire, preuves à l&apos;appui.
           </h2>
@@ -51,7 +52,7 @@ export default async function Home() {
 
       <section id="communaute" aria-labelledby="communaute-title" className={sectionClass}>
         <Reveal>
-          <p className={eyebrowClass}>02 · Communauté</p>
+          <Eyebrow>02 · Communauté</Eyebrow>
           <h2 id="communaute-title" className={h2Class}>
             Là où la tech se passe, j&apos;y suis.
           </h2>
@@ -73,7 +74,7 @@ export default async function Home() {
 
       <section id="parcours" aria-labelledby="parcours-title" className={sectionClass}>
         <Reveal>
-          <p className={eyebrowClass}>03 · Parcours</p>
+          <Eyebrow>03 · Parcours</Eyebrow>
           <h2 id="parcours-title" className={h2Class}>
             Formation et expérience.
           </h2>
