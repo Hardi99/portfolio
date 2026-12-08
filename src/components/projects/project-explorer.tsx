@@ -5,8 +5,8 @@ import { parseAsString, parseAsStringLiteral, useQueryStates } from "nuqs";
 
 import { ProjectCard } from "@/components/projects/project-card";
 import { projectTypeLabels, projectTypes, type Project } from "@/content/types";
+import { chipClass } from "@/components/ui/styles";
 import { techSlug } from "@/lib/tech";
-import { cn } from "@/lib/utils";
 
 const filterParsers = {
   tech: parseAsString,
@@ -60,11 +60,11 @@ export function ProjectExplorer({ projects, techs }: ProjectExplorerProps) {
         </FilterGroup>
       </div>
 
-      <p className="text-sm text-muted-foreground" aria-live="polite">
+      <p className="text-[13px] text-muted-foreground" aria-live="polite">
         {visibleProjects.length} projet{visibleProjects.length > 1 ? "s" : ""}
       </p>
 
-      <motion.ul layout className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <motion.ul layout className="grid gap-3.5 sm:grid-cols-2">
         <AnimatePresence mode="popLayout">
           {visibleProjects.map((project) => (
             <motion.li
@@ -99,8 +99,10 @@ export function ProjectExplorer({ projects, techs }: ProjectExplorerProps) {
 
 function FilterGroup({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div role="group" aria-label={label} className="flex flex-wrap items-center gap-2">
-      <span className="mr-1 font-mono text-xs uppercase tracking-widest text-muted-foreground">{label}</span>
+    <div role="group" aria-label={label} className="flex flex-wrap items-center gap-1.5">
+      <span className="mr-1.5 font-mono text-[11px] font-medium tracking-[0.08em] text-muted-foreground uppercase">
+        {label}
+      </span>
       {children}
     </div>
   );
@@ -120,11 +122,7 @@ function FilterButton({
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={cn(
-        "inline-flex min-h-11 items-center rounded-lg border border-border bg-card px-3 text-sm",
-        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
-        active ? "bg-brand/15 ring-2 ring-brand/40" : "hover:bg-brand/15",
-      )}
+      className={chipClass(active)}
     >
       {children}
     </button>

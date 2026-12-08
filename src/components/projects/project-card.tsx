@@ -1,12 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { Badge } from "@/components/ui/badge";
 import { projectTypeLabels, type Project } from "@/content/types";
 import { cn } from "@/lib/utils";
 
 export type ProjectCardState = "default" | "match" | "dim";
 
+// `.pj` de la maquette. Seuls transform et opacity sont animés.
 export function ProjectCard({
   project,
   state = "default",
@@ -21,43 +21,57 @@ export function ProjectCard({
       data-testid={`project-${project.slug}`}
       data-state={state}
       className={cn(
-        "group/project relative flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card text-card-foreground",
-        "transition-[transform,opacity] duration-300 motion-reduce:transition-none hover:-translate-y-[3px] motion-reduce:hover:translate-y-0",
+        "group/project relative h-full overflow-hidden rounded-[12px] border bg-card text-card-foreground",
+        "transition-[transform,opacity] duration-300 hover:-translate-y-[3px] motion-reduce:transition-none motion-reduce:hover:translate-y-0",
+        state === "match"
+          ? "border-brand/60 ring-3 ring-brand/12"
+          : "border-border hover:border-border-strong",
         state === "dim" && "opacity-25",
-        state === "match" && "ring-2 ring-brand/40",
       )}
     >
-      <div className="relative aspect-[16/10] w-full bg-gradient-to-br from-muted to-border">
+      <div className="relative h-[130px] w-full bg-gradient-to-br from-muted to-border">
         {project.image ? (
           <Image
             src={project.image}
             alt=""
             fill
-            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            sizes="(min-width: 640px) 424px, 100vw"
             className="object-cover"
           />
         ) : null}
-        <Badge variant="secondary" className="absolute left-3 top-3">
+        <span className="absolute top-3 left-3 rounded-[99px] bg-scrim/35 px-2 py-1 font-mono text-[10px] font-medium tracking-[0.08em] text-on-scrim uppercase backdrop-blur-[6px]">
           {projectTypeLabels[project.type]}
-        </Badge>
+        </span>
       </div>
-      <div className="flex flex-1 flex-col gap-2 p-4">
-        <h3 className="text-lg font-medium">
+      <div className="px-4 pt-3.5 pb-4">
+        <h3 className="flex justify-between gap-2 text-[15px] font-semibold text-foreground">
           {/* Le lien couvre toute la carte via le pseudo-élément. */}
-          <Link href={`/projets/${project.slug}`} className="after:absolute after:inset-0">
+          <Link
+            href={`/projets/${project.slug}`}
+            className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:rounded-[12px] focus-visible:after:outline-2 focus-visible:after:outline-offset-[-2px] focus-visible:after:outline-brand"
+          >
             {project.title}
           </Link>
+          <span aria-hidden="true">↗</span>
         </h3>
-        <p className="text-sm text-muted-foreground">{project.summary}</p>
+        <p className="mt-[5px] text-[13.5px] leading-[1.55] text-muted-foreground">
+          {project.summary}
+        </p>
         {project.outcome ? (
-          <p className="text-sm text-success">✓ {project.outcome}</p>
+          <p className="mt-2 text-[12.5px] leading-[1.55] text-success">✓ {project.outcome}</p>
         ) : null}
-        <ul className="mt-auto flex flex-wrap gap-1.5 pt-2" aria-label="Technologies">
+        <ul className="mt-2.5 flex flex-wrap gap-[5px]" aria-label="Technologies">
           {project.techs.map((tech) => (
-            <li key={tech}>
-              <Badge variant="outline" className={cn(tech === highlightTech && "bg-brand/20")}>
-                {tech}
-              </Badge>
+            <li
+              key={tech}
+              className={cn(
+                "rounded-[6px] px-2 py-[3px] font-mono text-[11px]",
+                tech === highlightTech
+                  ? "bg-brand/20 text-brand-ink"
+                  : "bg-subtle text-soft-foreground",
+              )}
+            >
+              {tech}
             </li>
           ))}
         </ul>
