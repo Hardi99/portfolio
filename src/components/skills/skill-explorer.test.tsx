@@ -1,6 +1,6 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, describe, expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
 
 import type { SkillGroup } from "@/content/stats";
 import type { Project } from "@/content/types";
@@ -52,8 +52,6 @@ function setup() {
 
 const states = () =>
   ["a", "b", "c"].map((s) => screen.getByTestId(`project-${s}`).getAttribute("data-state"));
-
-afterEach(cleanup);
 
 describe("SkillExplorer", () => {
   test("cliquer une compétence met en avant ses projets", async () => {
