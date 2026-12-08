@@ -70,7 +70,7 @@ async function ProjectDetails({ params }: Pick<PageProps<"/projets/[slug]">, "pa
         </h1>
         <p className="mt-3 text-lg text-muted-foreground">{project.summary}</p>
         {project.outcome ? (
-          <p className="mt-2 text-base font-medium text-success">✓ {project.outcome}</p>
+          <p className="mt-2 text-base font-medium text-success"><span aria-hidden="true">✓ </span>{project.outcome}</p>
         ) : null}
         <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Technologies">
           {project.techs.map((tech) => (

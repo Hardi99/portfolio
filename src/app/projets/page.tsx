@@ -23,6 +23,7 @@ export default function ProjectsPage() {
       <p className="mt-2.5 max-w-[600px] text-[15px] leading-[1.7] text-muted-foreground">
         Filtre par type de projet ou par technologie.
       </p>
+      <h2 className="sr-only">Liste des projets</h2>
       <div className="mt-7">
         {/* Les filtres lisent l'URL côté client. En attendant, la liste complète
             est rendue en HTML statique (lisible par les moteurs de recherche). */}

@@ -26,7 +26,7 @@ export function ProjectCard({
         state === "match"
           ? "border-brand/60 ring-3 ring-brand/12"
           : "border-border hover:border-border-strong",
-        state === "dim" && "opacity-25",
+        state === "dim" && "opacity-50",
       )}
     >
       <div className="relative h-[130px] w-full bg-gradient-to-br from-muted to-border">
@@ -58,7 +58,7 @@ export function ProjectCard({
           {project.summary}
         </p>
         {project.outcome ? (
-          <p className="mt-2 text-[12.5px] leading-[1.55] text-success">✓ {project.outcome}</p>
+          <p className="mt-2 text-[12.5px] leading-[1.55] text-success"><span aria-hidden="true">✓ </span>{project.outcome}</p>
         ) : null}
         <ul className="mt-2.5 flex flex-wrap gap-[5px]" aria-label="Technologies">
           {project.techs.map((tech) => (
