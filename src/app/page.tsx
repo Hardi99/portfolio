@@ -1,107 +1,94 @@
 import Link from "next/link";
 
-import { ContactForm } from "@/components/contact-form";
-import { ProjectCard } from "@/components/projects/project-card";
 import { CareerList } from "@/components/career-list";
-import { buttonVariants } from "@/components/ui/button";
+import { ContactSection } from "@/components/contact-section";
+import { EngagementCalendar } from "@/components/events/engagement-calendar";
+import { EventGalleryLocal } from "@/components/events/event-gallery";
+import { Hero } from "@/components/home/hero";
+import { Reveal } from "@/components/motion/reveal";
+import { SkillExplorer } from "@/components/skills/skill-explorer";
 import { events } from "@/content/events";
-import { featuredProjects } from "@/content/projects";
-import { site } from "@/lib/site";
+import { projects } from "@/content/projects";
+import { skills } from "@/content/skills";
+import {
+  countByInvolvement,
+  homeEvents,
+  homeStats,
+  skillGroups,
+} from "@/content/stats";
+import { getNow } from "@/lib/now";
 
-export default function Home() {
+const sectionClass = "scroll-mt-20 py-16 md:py-20";
+const eyebrowClass = "font-mono text-sm text-muted-foreground";
+const h2Class = "mt-2 text-2xl font-semibold tracking-tight sm:text-3xl";
+const linkClass =
+  "inline-flex min-h-11 items-center text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline";
+
+export default async function Home() {
+  const now = await getNow();
   return (
-    <div className="mx-auto flex w-full max-w-5xl flex-col gap-24 px-4 py-16 sm:py-24">
-      {/* Hero : l'effet machine à écrire (Typed.js) viendra sur le rôle. */}
-      <section aria-labelledby="hero-title">
-        <p className="text-muted-foreground">Bonjour, je suis</p>
-        <h1 id="hero-title" className="mt-2 text-4xl font-semibold tracking-tight sm:text-6xl">
-          {site.name}
-        </h1>
-        <p className="mt-4 text-xl text-muted-foreground sm:text-2xl">{site.role}</p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/projets" className={buttonVariants({ size: "lg" })}>
-            Voir mes projets
-          </Link>
-          <Link href="/#contact" className={buttonVariants({ size: "lg", variant: "outline" })}>
-            Me contacter
-          </Link>
-        </div>
-      </section>
+    <div className="mx-auto w-full max-w-5xl px-4 sm:px-8">
+      <Reveal>
+        <Hero stats={homeStats(projects, events, skills)} />
+      </Reveal>
 
-      <section id="projets" aria-labelledby="projets-title" className="scroll-mt-20">
-        <div className="flex items-end justify-between gap-4">
-          <h2 id="projets-title" className="text-2xl font-semibold tracking-tight">
-            Projets
+      <section id="competences" aria-labelledby="competences-title" className={sectionClass}>
+        <Reveal>
+          <p className={eyebrowClass}>01 · Compétences</p>
+          <h2 id="competences-title" className={h2Class}>
+            Ce que je sais faire, preuves à l&apos;appui.
           </h2>
-          <Link href="/projets" className="text-sm text-muted-foreground hover:text-foreground">
+          <p className="mt-3 max-w-2xl text-muted-foreground">
+            Pas de barres de niveau : clique sur une compétence pour voir les projets où je l&apos;ai
+            utilisée.
+          </p>
+          <div className="mt-8">
+            <SkillExplorer groups={skillGroups(skills, projects)} projects={projects} />
+          </div>
+          <Link href="/projets" className={`${linkClass} mt-6`}>
             Tous les projets →
           </Link>
-        </div>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {featuredProjects.map((project) => (
-            <li key={project.slug}>
-              <ProjectCard project={project} />
-            </li>
-          ))}
-        </ul>
+        </Reveal>
       </section>
 
-      <section id="parcours" aria-labelledby="parcours-title" className="scroll-mt-20">
-        <h2 id="parcours-title" className="text-2xl font-semibold tracking-tight">
-          Parcours
-        </h2>
-        <div className="mt-8">
-          <CareerList />
-        </div>
-      </section>
-
-      {/* Galerie photo + lightbox à venir (US-04). */}
-      <section id="engagement" aria-labelledby="engagement-title" className="scroll-mt-20">
-        <h2 id="engagement-title" className="text-2xl font-semibold tracking-tight">
-          Engagement
-        </h2>
-        <p className="mt-3 max-w-2xl text-muted-foreground">
-          Meetups, hackathons et conférences auxquels j&apos;ai participé.
-        </p>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-          {events.map((event) => (
-            <li key={event.slug} className="rounded-xl border p-4">
-              <p className="font-medium">{event.name}</p>
-              <p className="text-sm text-muted-foreground">
-                {event.date} · {event.involvement}
-                {` · ${event.city}`}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section
-        id="contact"
-        aria-labelledby="contact-title"
-        className="grid scroll-mt-20 gap-10 md:grid-cols-[1fr_1.6fr]"
-      >
-        <div>
-          <h2 id="contact-title" className="text-2xl font-semibold tracking-tight">
-            Contact
+      <section id="communaute" aria-labelledby="communaute-title" className={sectionClass}>
+        <Reveal>
+          <p className={eyebrowClass}>02 · Communauté</p>
+          <h2 id="communaute-title" className={h2Class}>
+            Là où la tech se passe, j&apos;y suis.
           </h2>
-          <p className="mt-3 text-muted-foreground">
-            Une opportunité, une question ? Laisse-moi un message, je réponds rapidement.
+          <p className="mt-3 max-w-2xl text-muted-foreground">
+            Meetups, conférences, hackathons : j&apos;y vais pour apprendre, aider et parfois
+            prendre la parole.
           </p>
-          <ul className="mt-6 flex flex-col gap-2 text-sm">
-            <li>
-              <a href={`mailto:${site.email}`} className="underline underline-offset-4">
-                {site.email}
-              </a>
-            </li>
-            <li>
-              <a href={site.links.linkedin} className="underline underline-offset-4">
-                LinkedIn
-              </a>
-            </li>
-          </ul>
-        </div>
-        <ContactForm />
+          <div className="mt-8">
+            <EngagementCalendar events={events} now={now} />
+          </div>
+          <div className="mt-10">
+            <EventGalleryLocal events={homeEvents(events)} counts={countByInvolvement(events)} />
+          </div>
+          <Link href="/evenements" className={`${linkClass} mt-6`}>
+            Tous les événements ({events.length}) →
+          </Link>
+        </Reveal>
+      </section>
+
+      <section id="parcours" aria-labelledby="parcours-title" className={sectionClass}>
+        <Reveal>
+          <p className={eyebrowClass}>03 · Parcours</p>
+          <h2 id="parcours-title" className={h2Class}>
+            Formation et expérience.
+          </h2>
+          <div className="mt-8">
+            <CareerList />
+          </div>
+        </Reveal>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-title" className={sectionClass}>
+        <Reveal>
+          <ContactSection />
+        </Reveal>
       </section>
     </div>
   );
