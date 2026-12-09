@@ -60,7 +60,7 @@ export function EventCard({
             alt={event.photos[0].alt}
             fill
             sizes="(min-width: 768px) 273px, (min-width: 640px) 50vw, 100vw"
-            className="object-cover transition-transform duration-500 ease-[cubic-bezier(.2,.8,.2,1)] group-hover/event:scale-105 motion-reduce:transition-none motion-reduce:group-hover/event:scale-100"
+            className="object-cover object-[50%_25%] transition-transform duration-500 ease-[cubic-bezier(.2,.8,.2,1)] group-hover/event:scale-105 motion-reduce:transition-none motion-reduce:group-hover/event:scale-100"
           />
           <span
             aria-hidden="true"
