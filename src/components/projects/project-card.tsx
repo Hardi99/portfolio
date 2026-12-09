@@ -1,10 +1,12 @@
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
 import { TechIcon } from "@/components/tech-icon";
 import { projectTypeLabels, type Project } from "@/content/types";
 import { cn } from "@/lib/utils";
+
+const MAX_TECHS = 3;
 
 export type ProjectCardState = "default" | "match" | "dim";
 
@@ -18,6 +20,13 @@ export function ProjectCard({
   state?: ProjectCardState;
   highlightTech?: string;
 }) {
+  // Trois technos au plus, celle de la compétence sélectionnée en premier pour rester visible.
+  const ordered = highlightTech
+    ? [...project.techs].sort((a, b) => Number(b === highlightTech) - Number(a === highlightTech))
+    : project.techs;
+  const shownTechs = ordered.slice(0, MAX_TECHS);
+  const hiddenCount = ordered.length - shownTechs.length;
+
   return (
     <article
       data-testid={`project-${project.slug}`}
@@ -31,14 +40,15 @@ export function ProjectCard({
         state === "dim" && "opacity-50",
       )}
     >
-      <div className="relative h-[130px] w-full bg-gradient-to-br from-muted to-border">
+      {/* Capture en 16:10, cadrée en haut : c'est elle qui donne envie d'ouvrir le projet. */}
+      <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border bg-gradient-to-br from-muted to-border">
         {project.image ? (
           <Image
             src={project.image}
             alt=""
             fill
-            sizes="(min-width: 640px) 424px, 100vw"
-            className="object-cover object-top"
+            sizes="(min-width: 1024px) 368px, (min-width: 640px) 50vw, 100vw"
+            className="object-cover object-top transition-transform duration-500 ease-[cubic-bezier(.2,.8,.2,1)] group-hover/project:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover/project:scale-100"
           />
         ) : null}
         <span className="absolute top-3 left-3 rounded-[99px] bg-scrim/35 px-2 py-1 font-mono text-[10px] font-medium tracking-[0.08em] text-on-scrim uppercase backdrop-blur-[6px]">
@@ -56,17 +66,12 @@ export function ProjectCard({
           </Link>
           <ArrowUpRight aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
         </h3>
-        <p className="mt-[5px] text-[13.5px] leading-[1.55] text-muted-foreground">
+        {/* Résumé limité à deux lignes ; le détail et le résultat sont sur la page du projet. */}
+        <p className="mt-[5px] line-clamp-2 text-[13.5px] leading-[1.55] text-muted-foreground">
           {project.summary}
         </p>
-        {project.outcome ? (
-          <p className="mt-2 flex gap-1.5 text-[12.5px] leading-[1.55] text-success">
-            <Check aria-hidden="true" className="mt-[3px] size-3.5 shrink-0" />
-            {project.outcome}
-          </p>
-        ) : null}
         <ul className="mt-2.5 flex flex-wrap gap-[5px]" aria-label="Technologies">
-          {project.techs.map((tech) => (
+          {shownTechs.map((tech) => (
             <li
               key={tech}
               className={cn(
@@ -80,6 +85,12 @@ export function ProjectCard({
               {tech}
             </li>
           ))}
+          {hiddenCount > 0 ? (
+            <li className="rounded-[6px] px-1.5 py-[3px] font-mono text-[11px] text-faint">
+              +{hiddenCount}
+              <span className="sr-only"> autre{hiddenCount > 1 ? "s" : ""}</span>
+            </li>
+          ) : null}
         </ul>
       </div>
     </article>
