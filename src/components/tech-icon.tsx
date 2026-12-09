@@ -1,25 +1,19 @@
 "use client";
 
-import { FlaskConical, LayoutTemplate, Network, Sparkles, type LucideIcon } from "lucide-react";
+import { LayoutTemplate, Sparkles, type LucideIcon } from "lucide-react";
 import type { IconType } from "react-icons";
 import {
   SiDrizzle,
-  SiElementor,
   SiFigma,
-  SiGithubactions,
   SiHono,
-  SiMaplibre,
   SiNextdotjs,
   SiPostgresql,
-  SiPreact,
   SiReact,
   SiStripe,
   SiSupabase,
   SiSvelte,
   SiTailwindcss,
   SiTypescript,
-  SiVitest,
-  SiWoocommerce,
   SiWordpress,
 } from "react-icons/si";
 
@@ -31,25 +25,17 @@ const icons: Record<string, IconType | LucideIcon> = {
   React: SiReact,
   "Next.js": SiNextdotjs,
   Svelte: SiSvelte,
-  Preact: SiPreact,
   TypeScript: SiTypescript,
   "Tailwind CSS": SiTailwindcss,
-  MapLibre: SiMaplibre,
   Hono: SiHono,
   Supabase: SiSupabase,
   Stripe: SiStripe,
   "OpenAI API": Sparkles,
-  "API REST": Network,
   PostgreSQL: SiPostgresql,
   "Drizzle ORM": SiDrizzle,
   "Figma API": SiFigma,
   WordPress: SiWordpress,
-  WooCommerce: SiWoocommerce,
-  Elementor: SiElementor,
   Weebly: LayoutTemplate,
-  Vitest: SiVitest,
-  Playwright: FlaskConical,
-  "CI/CD": SiGithubactions,
 };
 
 /** Icône décorative d'une techno : toujours accompagnée de son nom en texte. */

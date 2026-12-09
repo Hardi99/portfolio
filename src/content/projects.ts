@@ -9,18 +9,7 @@ export const projects: Project[] = [
     summary:
       "Plugin Figma de versioning et de QA pour les équipes design : checkpoints, diff géométrique au centième de pixel, branches et changelog rédigé par IA.",
     type: "figma-plugin",
-    techs: [
-      "TypeScript",
-      "Preact",
-      "Tailwind CSS",
-      "Hono",
-      "Supabase",
-      "PostgreSQL",
-      "OpenAI API",
-      "Figma API",
-      "Vitest",
-      "CI/CD",
-    ],
+    techs: ["TypeScript", "Tailwind CSS", "Hono", "Supabase", "PostgreSQL", "OpenAI API", "Figma API"],
     year: 2026,
     image: "/projects/design-guardian.webp",
     featured: true,
@@ -37,17 +26,7 @@ export const projects: Project[] = [
     summary:
       "Plateforme de formations vidéo à la coiffure (tissage et closure) : comptes, paiement en ligne et lecteur de leçons sur mobile.",
     type: "web",
-    techs: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "Supabase",
-      "PostgreSQL",
-      "Stripe",
-      "Playwright",
-      "CI/CD",
-    ],
+    techs: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL", "Stripe"],
     year: 2026,
     image: "/projects/monela-hair-formation.webp",
     featured: true,
@@ -60,7 +39,7 @@ export const projects: Project[] = [
     summary:
       "Catalogue de l'univers Marvel (personnages, comics, films) avec recherche, pagination par l'URL et favoris pour les membres.",
     type: "web",
-    techs: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PostgreSQL", "Drizzle ORM", "API REST"],
+    techs: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PostgreSQL", "Drizzle ORM"],
     year: 2026,
     image: "/projects/marvel-explorer.webp",
     featured: true,
@@ -76,7 +55,7 @@ export const projects: Project[] = [
     summary:
       "Site d'un organisme de formation en langues certifié Qualiopi : 12 langues, formations finançables CPF, boutique et test de niveau.",
     type: "web",
-    techs: ["WordPress", "WooCommerce", "Elementor"],
+    techs: ["WordPress"],
     year: 2026,
     image: "/projects/alpha-langues.webp",
     featured: true,
@@ -88,7 +67,7 @@ export const projects: Project[] = [
     summary:
       "Géocodage d'adresses françaises sur carte interactive, avec les points d'intérêt autour de l'adresse trouvée.",
     type: "web",
-    techs: ["Svelte", "TypeScript", "Tailwind CSS", "MapLibre", "API REST"],
+    techs: ["Svelte", "TypeScript", "Tailwind CSS"],
     year: 2026,
     links: {
       demo: "https://svelte-kit-geocode.vercel.app",
