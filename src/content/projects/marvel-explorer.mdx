@@ -1,0 +1,14 @@
+## Contexte
+
+Un catalogue de l'univers Marvel consultable sans compte, avec des favoris réservés aux membres. Il s'appuie sur l'API Marvel fournie par Le Reacteur et a été entièrement repris en une seule application Next.js.
+
+## Ce que j'ai fait
+
+- Des pages rendues côté serveur à partir de données mises en cache : accueil, listes de personnages et de comics avec recherche et pagination dans l'URL, fiches détaillées.
+- Les comptes (inscription, connexion, mot de passe oublié) et les favoris en Server Actions, avec une session par cookie signé et une limite anti-abus.
+- Une base PostgreSQL (Neon) décrite avec Drizzle ORM, et des films récupérés depuis l'API TMDB en plus de l'API Marvel.
+- La migration depuis l'ancienne version (front React/Vite et API Hono séparés), conservée dans un tag Git.
+
+## Résultat
+
+Une seule application déployée sur Vercel au lieu de deux services, plus simple à maintenir.

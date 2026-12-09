@@ -1,22 +1,31 @@
 import type { Skill, SkillDomain } from "./types";
 
 // Les noms doivent être identiques aux valeurs de project.techs : la
-// correspondance compétence <-> projet est exacte.
+// correspondance compétence <-> projet est exacte. Une compétence n'est listée
+// que si au moins un projet la prouve.
 export const skills: Skill[] = [
   { name: "React", domain: "front" },
   { name: "Next.js", domain: "front" },
+  { name: "Svelte", domain: "front" },
+  { name: "Preact", domain: "front" },
   { name: "TypeScript", domain: "front" },
   { name: "Tailwind CSS", domain: "front" },
-  { name: "Node.js", domain: "back" },
-  { name: "PostgreSQL", domain: "back" },
+  { name: "MapLibre", domain: "front" },
+  { name: "Hono", domain: "back" },
+  { name: "Supabase", domain: "back" },
+  { name: "Stripe", domain: "back" },
+  { name: "OpenAI API", domain: "back" },
   { name: "API REST", domain: "back" },
-  { name: "Python", domain: "data" },
-  { name: "SQL", domain: "data" },
-  { name: "dbt", domain: "data" },
+  { name: "PostgreSQL", domain: "data" },
+  { name: "Drizzle ORM", domain: "data" },
   { name: "Figma API", domain: "outils" },
+  { name: "WordPress", domain: "outils" },
+  { name: "WooCommerce", domain: "outils" },
+  { name: "Elementor", domain: "outils" },
+  { name: "Weebly", domain: "outils" },
   { name: "Vitest", domain: "outils" },
+  { name: "Playwright", domain: "outils" },
   { name: "CI/CD", domain: "outils" },
-  { name: "Accessibilité", domain: "outils" },
 ];
 
 export const skillDomainLabels: Record<SkillDomain, string> = {

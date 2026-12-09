@@ -1,53 +1,105 @@
 import type { Project } from "./types";
 
-// Projets d'exemple : à remplacer par les vrais. Chaque slug doit avoir son
-// fichier content/projects/<slug>.mdx pour la page de détail. Les techs doivent
-// reprendre les noms de skills.ts.
+// Chaque slug a son fichier content/projects/<slug>.mdx pour la page de détail.
+// Les techs reprennent exactement les noms de skills.ts.
 export const projects: Project[] = [
   {
-    slug: "exemple-site-web",
-    title: "Exemple de site web",
+    slug: "design-guardian",
+    title: "Design Guardian",
     summary:
-      "Projet d'exemple pour tester la structure : remplace-le par un vrai site que tu as réalisé.",
-    type: "web",
-    techs: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Accessibilité"],
+      "Plugin Figma de versioning et de QA pour les équipes design : checkpoints, diff géométrique au centième de pixel, branches et changelog rédigé par IA.",
+    type: "figma-plugin",
+    techs: [
+      "TypeScript",
+      "Preact",
+      "Tailwind CSS",
+      "Hono",
+      "Supabase",
+      "PostgreSQL",
+      "OpenAI API",
+      "Figma API",
+      "Vitest",
+      "CI/CD",
+    ],
     year: 2026,
     featured: true,
-    outcome: "Site mis en ligne, score Lighthouse accessibilité de 100.",
-    links: { demo: "https://example.com", repo: "https://github.com" },
+    outcome: "Publié sur la Figma Community et utilisable sur tous les plans Figma, y compris gratuits.",
+    links: {
+      figma: "https://www.figma.com/community/plugin/1621623685015334277/design-guardian",
+      demo: "https://design-guardian.vercel.app",
+      repo: "https://github.com/Hardi99/design-guardian",
+    },
   },
   {
-    slug: "exemple-librairie",
-    title: "Exemple de librairie",
+    slug: "monela-hair-formation",
+    title: "Monela Hair Formation",
     summary:
-      "Librairie d'exemple publiée sur npm, avec sa documentation et ses tests.",
-    type: "library",
-    techs: ["TypeScript", "Vitest", "CI/CD"],
-    year: 2025,
+      "Plateforme de formations vidéo à la coiffure (tissage et closure) : comptes, paiement en ligne et lecteur de leçons sur mobile.",
+    type: "web",
+    techs: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Supabase",
+      "PostgreSQL",
+      "Stripe",
+      "Playwright",
+      "CI/CD",
+    ],
+    year: 2026,
     featured: true,
-    outcome: "Publiée sur npm, testée automatiquement à chaque commit.",
-    links: { repo: "https://github.com", npm: "https://www.npmjs.com" },
+    outcome: "Réalisée chez Talaref Studio, avec le montage vidéo des deux e-formations proposées.",
+    links: { demo: "https://monela-hair-formation.vercel.app" },
   },
   {
-    slug: "exemple-plugin-figma",
-    title: "Exemple de plugin Figma",
-    summary: "Plugin Figma d'exemple qui automatise une tâche répétitive de design.",
-    type: "figma-plugin",
-    techs: ["TypeScript", "Figma API"],
-    year: 2025,
-    outcome: "Une tâche de design de 30 minutes réduite à un clic.",
-    links: { figma: "https://www.figma.com/community" },
-  },
-  {
-    slug: "exemple-pipeline-data",
-    title: "Exemple de pipeline de données",
+    slug: "marvel-explorer",
+    title: "Marvel Explorer",
     summary:
-      "Pipeline d'exemple qui charge, transforme et expose des données via une API.",
-    type: "data",
-    techs: ["Python", "SQL", "dbt", "PostgreSQL", "Node.js", "API REST"],
-    year: 2024,
-    outcome: "Rapports hebdomadaires générés automatiquement au lieu d'être saisis à la main.",
-    links: { repo: "https://github.com" },
+      "Catalogue de l'univers Marvel (personnages, comics, films) avec recherche, pagination par l'URL et favoris pour les membres.",
+    type: "web",
+    techs: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PostgreSQL", "Drizzle ORM", "API REST"],
+    year: 2026,
+    featured: true,
+    outcome: "Pages rendues côté serveur depuis un cache, comptes et favoris gérés par Server Actions.",
+    links: {
+      demo: "https://marvel-explorer-app.vercel.app",
+      repo: "https://github.com/Hardi99/marvel-explorer",
+    },
+  },
+  {
+    slug: "alpha-langues",
+    title: "Alpha Langues",
+    summary:
+      "Site d'un organisme de formation en langues certifié Qualiopi : 12 langues, formations finançables CPF, boutique et test de niveau.",
+    type: "web",
+    techs: ["WordPress", "WooCommerce", "Elementor"],
+    year: 2026,
+    featured: true,
+    links: { demo: "https://www.alphalangues.fr" },
+  },
+  {
+    slug: "geocode",
+    title: "Géocode",
+    summary:
+      "Géocodage d'adresses françaises sur carte interactive, avec les points d'intérêt autour de l'adresse trouvée.",
+    type: "web",
+    techs: ["Svelte", "TypeScript", "Tailwind CSS", "MapLibre", "API REST"],
+    year: 2026,
+    links: {
+      demo: "https://svelte-kit-geocode.vercel.app",
+      repo: "https://github.com/Hardi99/svelte-kit-geocode",
+    },
+  },
+  {
+    slug: "science-chretienne-paris",
+    title: "Deuxième Église du Christ, Scientiste, Paris",
+    summary:
+      "Site d'une église de Paris 16e : horaires des services, conférences, actualités et histoires de la Bible pour les plus jeunes.",
+    type: "web",
+    techs: ["Weebly"],
+    year: 2026,
+    links: { demo: "https://www.sciencechretienneparis2.com" },
   },
 ];
 

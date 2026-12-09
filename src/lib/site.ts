@@ -1,16 +1,15 @@
 // Informations du site, réutilisées dans les métadonnées, l'en-tête et le pied de page.
-// À compléter : nom complet, email, liens.
 export const site = {
-  name: "Hardi",
+  name: "Hardi Tabuna",
   role: "Software engineer & développeur",
   description:
-    "Portfolio de Hardi, software engineer et développeur : projets, parcours et contact.",
+    "Portfolio de Hardi Tabuna, software engineer et développeur full-stack : projets, événements, parcours et contact.",
   email: "contact@example.com",
   city: "Paris",
   cvUrl: "/cv.pdf",
   links: {
-    github: "https://github.com",
-    linkedin: "https://www.linkedin.com",
+    github: "https://github.com/Hardi99",
+    linkedin: "https://www.linkedin.com/in/hardi-tabuna/",
   },
 } as const;
 

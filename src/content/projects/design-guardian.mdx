@@ -1,0 +1,15 @@
+## Contexte
+
+Les équipes design n'ont pas d'équivalent de Git : l'historique de Figma montre des rendus, pas ce qui a changé ni qui l'a changé, et les branches sont réservées aux plans payants. Design Guardian apporte cette rigueur dans Figma, sur tous les plans.
+
+## Ce que j'ai fait
+
+- Un plugin Figma en Preact, Tailwind et Vite, qui sépare le thread principal (accès à l'API Figma) de l'interface (appels HTTP), reliés uniquement par `postMessage`.
+- Un diff géométrique calculé sur les propriétés natives de Figma (positions, tailles, remplissages, opacité, tracés) au centième de pixel, sans analyser de SVG.
+- Un backend Hono en TypeScript, avec Supabase (PostgreSQL) pour les versions et un arbre de branches parcouru par CTE récursif.
+- Un changelog lisible rédigé par GPT-4o mini à partir du delta JSON seulement : le design lui-même n'est jamais envoyé à l'IA.
+- Un workflow d'approbation (brouillon, revue, approuvé), une vue de comparaison avec curseur d'opacité et une restauration non destructive.
+
+## Résultat
+
+Le plugin est publié sur la Figma Community. Le backend et le plugin sont couverts par des tests Vitest exécutés en intégration continue.
