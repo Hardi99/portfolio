@@ -31,8 +31,8 @@ export function EventGallery({
   const [lightbox, setLightbox] = useState<{
     opened: boolean;
     open: boolean;
-    slides: { src: string; alt: string }[];
-  }>({ opened: false, open: false, slides: [] });
+    event: TechEvent | null;
+  }>({ opened: false, open: false, event: null });
   const filtered = filter === "all" ? events : events.filter((e) => e.involvement === filter);
   const shown = limit === undefined ? filtered : homeEvents(filtered, limit);
   const chips: { value: Filter; label: string }[] = [
@@ -79,7 +79,7 @@ export function EventGallery({
               <EventCard
                 key={event.slug}
                 event={event}
-                onOpenPhotos={() => setLightbox({ opened: true, open: true, slides: event.photos })}
+                onOpenPhotos={() => setLightbox({ opened: true, open: true, event })}
               />
             ))}
           </div>
@@ -90,7 +90,7 @@ export function EventGallery({
         <EventLightbox
           open={lightbox.open}
           close={() => setLightbox((s) => ({ ...s, open: false }))}
-          slides={lightbox.slides}
+          event={lightbox.event}
         />
       ) : null}
     </div>

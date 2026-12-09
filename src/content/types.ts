@@ -76,4 +76,6 @@ export type TechEvent = {
   /** Affiché en priorité sur l'accueil. */
   featured?: boolean;
   photos: { src: string; alt: string }[];
+  /** Vidéo YouTube lue dans la galerie, après les photos. */
+  video?: { youtubeId: string; title: string };
 };

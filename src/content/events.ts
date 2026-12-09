@@ -10,13 +10,13 @@ export const events: TechEvent[] = [
   {
     slug: "le-reacteur-2023",
     name: "Bootcamp Le Reacteur",
-    date: "2023-12-15",
+    date: "2023-07-01",
     city: "Paris",
     involvement: "participant",
     description: "Bootcamp de développement web et mobile : apprendre à coder, mais jamais seul.",
-    link: {
-      label: "Voir la vidéo du Reacteur",
-      href: "https://www.youtube.com/watch?v=59XH_-eMQhE",
+    video: {
+      youtubeId: "59XH_-eMQhE",
+      title: "Bienvenue au Reacteur, formations de haut niveau pour apprendre à coder",
     },
     photos: [
       photo(

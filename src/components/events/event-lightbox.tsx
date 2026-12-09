@@ -1,16 +1,31 @@
 "use client";
 
-import Lightbox from "yet-another-react-lightbox";
+import Lightbox, { type GenericSlide } from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
 
+import type { TechEvent } from "@/content/types";
+
+// Diapositive YouTube : un iframe youtube-nocookie, chargé seulement à l'ouverture de la galerie.
+interface YoutubeSlide extends GenericSlide {
+  type: "youtube";
+  youtubeId: string;
+  title: string;
+}
+
+declare module "yet-another-react-lightbox" {
+  interface SlideTypes {
+    youtube: YoutubeSlide;
+  }
+}
+
 const lightboxLabels = {
-  Previous: "Photo précédente",
-  Next: "Photo suivante",
+  Previous: "Élément précédent",
+  Next: "Élément suivant",
   Close: "Fermer",
-  Slide: "photo",
+  Slide: "élément",
   Carousel: "carrousel",
-  Lightbox: "Galerie photo",
-  "Photo gallery": "Galerie photo",
+  Lightbox: "Galerie",
+  "Photo gallery": "Galerie",
   "{index} of {total}": "{index} sur {total}",
 };
 
@@ -19,11 +34,36 @@ const lightboxLabels = {
 export default function EventLightbox({
   open,
   close,
-  slides,
+  event,
 }: {
   open: boolean;
   close: () => void;
-  slides: { src: string; alt: string }[];
+  event: Pick<TechEvent, "photos" | "video"> | null;
 }) {
-  return <Lightbox open={open} close={close} slides={slides} labels={lightboxLabels} />;
+  const slides = [
+    ...(event?.photos ?? []),
+    ...(event?.video
+      ? [{ type: "youtube" as const, youtubeId: event.video.youtubeId, title: event.video.title }]
+      : []),
+  ];
+  return (
+    <Lightbox
+      open={open}
+      close={close}
+      slides={slides}
+      labels={lightboxLabels}
+      render={{
+        slide: ({ slide }) =>
+          slide.type === "youtube" ? (
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${slide.youtubeId}`}
+              title={slide.title}
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              className="aspect-video w-full max-w-[960px] border-0"
+            />
+          ) : undefined,
+      }}
+    />
+  );
 }

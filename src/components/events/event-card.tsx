@@ -41,6 +41,14 @@ export function EventCard({
   onOpenPhotos?: () => void;
 }) {
   const n = event.photos.length;
+  const hasVideo = event.video !== undefined;
+  // Compte affiché sur la vignette et lu par le bouton : « 1 photo · 1 vidéo ».
+  const mediaLabel = [
+    n > 0 ? `${n} photo${n > 1 ? "s" : ""}` : null,
+    hasVideo ? "1 vidéo" : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
   return (
     <article
       className={cn(
@@ -52,7 +60,7 @@ export function EventCard({
         <button
           type="button"
           onClick={onOpenPhotos}
-          aria-label={`Voir les ${n} photos de ${event.name}`}
+          aria-label={`Voir ${mediaLabel} de ${event.name}`}
           className="relative block h-[120px] w-full cursor-zoom-in overflow-hidden bg-muted focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand"
         >
           <Image
@@ -66,7 +74,8 @@ export function EventCard({
             aria-hidden="true"
             className="absolute right-2.5 bottom-2.5 rounded-[6px] bg-scrim/40 px-[7px] py-[3px] font-mono text-[10px] font-medium text-on-scrim"
           >
-            {n} photo{n > 1 ? "s" : ""}
+            {hasVideo ? "▶ " : null}
+            {mediaLabel}
           </span>
         </button>
       ) : null}

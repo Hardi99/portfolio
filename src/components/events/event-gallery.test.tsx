@@ -61,6 +61,21 @@ describe("EventGallery", () => {
     expect(screen.queryAllByRole("article")).toHaveLength(0);
   });
 
+  test("événement avec vidéo : la vignette annonce photos et vidéo", () => {
+    render(
+      <EventCard
+        event={{
+          ...ev("2023-07-01", "participant"),
+          photos: [photo(1)],
+          video: { youtubeId: "abc", title: "Vidéo" },
+        }}
+      />,
+    );
+    expect(
+      screen.getByRole("button", { name: "Voir 1 photo · 1 vidéo de Événement 2023-07-01" }),
+    ).toBeInTheDocument();
+  });
+
   test("événement sans photo : pas de bouton galerie", () => {
     render(<EventCard event={{ ...ev("2025-01-01", "participant"), photos: [] }} />);
     expect(screen.queryByRole("button", { name: /photo/ })).toBeNull();
@@ -78,7 +93,7 @@ describe("EventGallery", () => {
     const user = userEvent.setup();
     render(<EventGalleryLocal events={list} counts={countByInvolvement(list)} />);
     expect(screen.queryByRole("dialog")).toBeNull();
-    await user.click(screen.getByRole("button", { name: "Voir les 3 photos de Événement 2025-03-01" }));
+    await user.click(screen.getByRole("button", { name: "Voir 3 photos de Événement 2025-03-01" }));
     expect(await screen.findByRole("dialog")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Fermer" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Close" })).toBeNull();
