@@ -2,7 +2,6 @@ import Link from "next/link";
 
 import { ActiveSectionNav } from "@/components/active-section-nav";
 import { MobileMenu } from "@/components/mobile-menu";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { containerClass } from "@/components/ui/styles";
 import { navigation, site } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -22,8 +21,6 @@ export function SiteHeader() {
         <nav aria-label="Navigation principale" className="hidden sm:block">
           <ActiveSectionNav items={navigation} />
         </nav>
-
-        <ThemeToggle />
 
         <MobileMenu linkClass={mobileLinkClass} />
       </div>
