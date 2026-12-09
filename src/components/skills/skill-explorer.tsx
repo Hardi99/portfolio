@@ -6,6 +6,7 @@ import { useState } from "react";
 import { ProjectCard } from "@/components/projects/project-card";
 import { projectsBySkill, type SkillGroup } from "@/content/stats";
 import type { Project } from "@/content/types";
+import { TechIcon } from "@/components/tech-icon";
 import { cn } from "@/lib/utils";
 import { techSlug } from "@/lib/tech";
 
@@ -49,7 +50,13 @@ export function SkillExplorer({
                         pressed ? "bg-brand/14 text-brand-ink" : "text-skill hover:bg-subtle",
                       )}
                     >
-                      <span>{skill.name}</span>
+                      <span className="flex items-center gap-2">
+                        <TechIcon
+                          name={skill.name}
+                          className={pressed ? "text-brand-ink" : "text-muted-foreground"}
+                        />
+                        {skill.name}
+                      </span>
                       <small
                         className={cn(
                           "font-mono text-[11px] font-normal",

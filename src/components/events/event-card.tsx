@@ -1,3 +1,4 @@
+import { ArrowUpRight, Play } from "lucide-react";
 import Image from "next/image";
 
 import { parseDay } from "@/content/stats";
@@ -72,9 +73,9 @@ export function EventCard({
           />
           <span
             aria-hidden="true"
-            className="absolute right-2.5 bottom-2.5 rounded-[6px] bg-scrim/40 px-[7px] py-[3px] font-mono text-[10px] font-medium text-on-scrim"
+            className="absolute right-2.5 bottom-2.5 flex items-center gap-1 rounded-[6px] bg-scrim/40 px-[7px] py-[3px] font-mono text-[10px] font-medium text-on-scrim"
           >
-            {hasVideo ? "▶ " : null}
+            {hasVideo ? <Play className="size-2.5 fill-current" /> : null}
             {mediaLabel}
           </span>
         </button>
@@ -108,7 +109,8 @@ export function EventCard({
                 rel="noopener noreferrer"
                 className="underline-offset-4 hover:text-foreground hover:underline"
               >
-                {event.link.label} <span aria-hidden="true">↗</span>
+                {event.link.label}
+                <ArrowUpRight aria-hidden="true" className="ml-0.5 inline size-3.5 align-[-2px]" />
               </a>
             ) : null}
           </div>

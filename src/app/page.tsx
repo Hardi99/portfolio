@@ -60,8 +60,8 @@ export default async function Home() {
             Là où la tech se passe, j&apos;y suis.
           </h2>
           <p className={leadClass}>
-            Meetups, conférences, hackathons : j&apos;y vais pour apprendre, aider et parfois
-            prendre la parole.
+            Conférences, compétitions, soirées tech : j&apos;y vais pour apprendre, et j&apos;y donne
+            souvent un coup de main comme bénévole.
           </p>
           <div className="mt-[26px]">
             <EngagementCalendar events={events} now={now} />

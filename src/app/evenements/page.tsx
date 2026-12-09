@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Événements",
-  description: "Meetups, conférences, hackathons et bénévolat auxquels Hardi participe.",
+  description: "Conférences, compétitions et soirées tech où Hardi Tabuna participe ou s'engage comme bénévole.",
 };
 
 // La page reste statique uniquement parce que getNow utilise "use cache".

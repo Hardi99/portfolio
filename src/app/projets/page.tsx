@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Projets",
   description:
-    "Sites web, librairies, plugins Figma et projets data, filtrables par technologie.",
+    "Sites web, plateformes clients et plugin Figma de Hardi Tabuna, filtrables par technologie.",
 };
 
 export default function ProjectsPage() {

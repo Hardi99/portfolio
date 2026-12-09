@@ -22,6 +22,7 @@ export const projects: Project[] = [
       "CI/CD",
     ],
     year: 2026,
+    image: "/projects/design-guardian.webp",
     featured: true,
     outcome: "Publié sur la Figma Community et utilisable sur tous les plans Figma, y compris gratuits.",
     links: {
@@ -48,6 +49,7 @@ export const projects: Project[] = [
       "CI/CD",
     ],
     year: 2026,
+    image: "/projects/monela-hair-formation.webp",
     featured: true,
     outcome: "Réalisée chez Talaref Studio, avec le montage vidéo des deux e-formations proposées.",
     links: { demo: "https://monela-hair-formation.vercel.app" },
@@ -60,6 +62,7 @@ export const projects: Project[] = [
     type: "web",
     techs: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PostgreSQL", "Drizzle ORM", "API REST"],
     year: 2026,
+    image: "/projects/marvel-explorer.webp",
     featured: true,
     outcome: "Pages rendues côté serveur depuis un cache, comptes et favoris gérés par Server Actions.",
     links: {
@@ -75,6 +78,7 @@ export const projects: Project[] = [
     type: "web",
     techs: ["WordPress", "WooCommerce", "Elementor"],
     year: 2026,
+    image: "/projects/alpha-langues.webp",
     featured: true,
     links: { demo: "https://www.alphalangues.fr" },
   },
@@ -99,6 +103,7 @@ export const projects: Project[] = [
     type: "web",
     techs: ["Weebly"],
     year: 2026,
+    image: "/projects/science-chretienne-paris.webp",
     links: { demo: "https://www.sciencechretienneparis2.com" },
   },
 ];

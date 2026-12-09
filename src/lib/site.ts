@@ -3,9 +3,11 @@ export const site = {
   name: "Hardi Tabuna",
   role: "Software engineer & développeur",
   description:
-    "Portfolio de Hardi Tabuna, software engineer et développeur full-stack : projets, événements, parcours et contact.",
+    "Portfolio de Hardi Tabuna, software engineer et développeur full-stack à Paris, disponible en CDI dès octobre 2026 : projets, événements, parcours et contact.",
   email: "contact@example.com",
   city: "Paris",
+  /** Badge du hero. Retirer la ligne pour le masquer. */
+  availability: "Disponible · CDI dès octobre 2026",
   cvUrl: "/cv.pdf",
   links: {
     github: "https://github.com/Hardi99",

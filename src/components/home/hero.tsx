@@ -15,6 +15,13 @@ export function Hero({ stats }: { stats: ReturnType<typeof homeStats> }) {
       aria-labelledby="hero-title"
       className="flex min-h-[calc(100svh-3.5625rem)] flex-col justify-center pt-20 pb-10"
     >
+      {site.availability ? (
+        // Point vert fixe (sans animation) : l'information se lit sans dépendre du mouvement.
+        <p className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-[13px] font-medium text-foreground">
+          <span aria-hidden="true" className="size-2 rounded-full bg-success" />
+          {site.availability}
+        </p>
+      ) : null}
       <p className="mt-[18px] max-w-[600px] font-mono text-[17px] leading-[1.65] font-medium tracking-[0.12em] text-brand uppercase">
         Software engineer · {site.city}
       </p>
@@ -26,8 +33,9 @@ export function Hero({ stats }: { stats: ReturnType<typeof homeStats> }) {
         <span className="text-brand">et je partage ce que j&apos;apprends.</span>
       </h1>
       <p className="mt-[18px] max-w-[600px] text-[17px] leading-[1.65] text-muted-foreground">
-        Du front au back, des librairies aux plugins Figma. Et très souvent dans un meetup, un
-        hackathon ou une conférence tech.
+        Développeur full-stack, de l&apos;interface à la base de données : plateformes clients,
+        applications Next.js et un plugin Figma publié. Et souvent bénévole dans les conférences
+        tech.
       </p>
       <div className="mt-7 flex flex-wrap gap-2.5">
         <Link href="#competences" className={btnPrimaryClass}>
