@@ -47,7 +47,7 @@ export const events: TechEvent[] = [
     name: "Tech Rocks Summit",
     date: "2025-12-08",
     city: "Paris",
-    involvement: "participant",
+    involvement: "bénévole",
     description: "Sommet annuel des CTO et leaders tech, au Théâtre de Paris.",
     featured: true,
     photos: [
@@ -63,7 +63,7 @@ export const events: TechEvent[] = [
     name: "AI Day",
     date: "2026-02-23",
     city: "Paris",
-    involvement: "participant",
+    involvement: "bénévole",
     description: "Journée consacrée à l'intelligence artificielle : talks, stands et démonstrations.",
     photos: [photo("ai-day-2026", 1, "Échanges sur un stand de l'AI Day")],
   },

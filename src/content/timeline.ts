@@ -4,6 +4,22 @@ import type { TimelineEntry } from "./types";
 // de la plus récente à la plus ancienne.
 export const education: TimelineEntry[] = [
   {
+    start: "2023-09",
+    end: "2023-12",
+    title: "Bootcamp Développeur Web et Mobile",
+    organization: "Le Reacteur",
+    location: "Paris",
+    highlights: ["Formation intensive au développement web et mobile"],
+    image: {
+      src: "/career/le-reacteur.jpg",
+      alt: "Affiche du Reacteur : un élève code aux côtés de son formateur, « Apprendre à coder, oui ! Mais jamais seul »",
+    },
+    link: {
+      label: "Voir la vidéo du Reacteur",
+      href: "https://www.youtube.com/watch?v=59XH_-eMQhE",
+    },
+  },
+  {
     start: "2024-09",
     end: "2026-06",
     title: "Exemple de formation",

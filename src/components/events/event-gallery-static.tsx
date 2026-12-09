@@ -16,7 +16,10 @@ export function EventGalleryStatic({
 }) {
   const chips = [
     { value: "all" as const, label: "Tous" },
-    ...involvements.map((value) => ({ value, label: involvementLabels[value] })),
+    // Une implication sans événement ne sert pas de filtre : on la masque.
+    ...involvements
+      .filter((value) => counts[value] > 0)
+      .map((value) => ({ value, label: involvementLabels[value] })),
   ];
   return (
     <div>

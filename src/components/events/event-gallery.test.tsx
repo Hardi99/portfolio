@@ -6,7 +6,7 @@ import { countByInvolvement } from "@/content/stats";
 import type { TechEvent } from "@/content/types";
 
 import { EventCard } from "./event-card";
-import { EventGalleryLocal } from "./event-gallery";
+import { EventGallery, EventGalleryLocal } from "./event-gallery";
 
 const photo = (n: number) => ({ src: `/events/_placeholder/${n}.jpg`, alt: `Photo ${n}` });
 
@@ -32,6 +32,13 @@ const list: TechEvent[] = [
 ];
 
 describe("EventGallery", () => {
+  test("une implication sans événement n'a pas de puce de filtre", () => {
+    render(<EventGalleryLocal events={list} counts={countByInvolvement(list)} />);
+    expect(screen.queryByRole("button", { name: /^Bénévole/ })).toBeNull();
+    expect(screen.getByRole("button", { name: "Tous 3" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Speaker 1" })).toBeInTheDocument();
+  });
+
   test("filtre par implication avec compteurs", async () => {
     const user = userEvent.setup();
     render(<EventGalleryLocal events={list} counts={countByInvolvement(list)} />);
@@ -41,10 +48,15 @@ describe("EventGallery", () => {
     expect(screen.getAllByRole("article")).toHaveLength(1);
   });
 
-  test("filtre sans résultat : message", async () => {
-    const user = userEvent.setup();
-    render(<EventGalleryLocal events={list} counts={countByInvolvement(list)} />);
-    await user.click(screen.getByRole("button", { name: "Bénévole 0" }));
+  test("filtre sans résultat (ex. ?role=bénévole dans l'URL) : message", () => {
+    render(
+      <EventGallery
+        events={list}
+        counts={countByInvolvement(list)}
+        filter="bénévole"
+        onFilterChange={() => {}}
+      />,
+    );
     expect(screen.getByText("Aucun événement de ce type pour l'instant.")).toBeInTheDocument();
     expect(screen.queryAllByRole("article")).toHaveLength(0);
   });

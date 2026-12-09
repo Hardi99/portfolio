@@ -37,7 +37,10 @@ export function EventGallery({
   const shown = limit === undefined ? filtered : homeEvents(filtered, limit);
   const chips: { value: Filter; label: string }[] = [
     { value: "all", label: "Tous" },
-    ...involvements.map((value) => ({ value, label: involvementLabels[value] })),
+    // Une implication sans événement ne sert pas de filtre : on la masque.
+    ...involvements
+      .filter((value) => counts[value] > 0)
+      .map((value) => ({ value, label: involvementLabels[value] })),
   ];
 
   return (
