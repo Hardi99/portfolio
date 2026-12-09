@@ -47,10 +47,6 @@ export type TimelineEntry = {
   organization: string;
   location?: string;
   highlights: string[];
-  /** Visuel affiché en vignette à côté de l'entrée. */
-  image?: { src: string; alt: string };
-  /** Lien externe (vidéo, site de l'école…), ouvert dans un nouvel onglet. */
-  link?: { label: string; href: string };
 };
 
 export const involvements = ["speaker", "hackathon", "bénévole", "participant"] as const;

@@ -8,6 +8,25 @@ const photo = (slug: string, n: number, alt: string) => ({
 
 export const events: TechEvent[] = [
   {
+    slug: "le-reacteur-2023",
+    name: "Bootcamp Le Reacteur",
+    date: "2023-12-15",
+    city: "Paris",
+    involvement: "participant",
+    description: "Bootcamp de développement web et mobile : apprendre à coder, mais jamais seul.",
+    link: {
+      label: "Voir la vidéo du Reacteur",
+      href: "https://www.youtube.com/watch?v=59XH_-eMQhE",
+    },
+    photos: [
+      photo(
+        "le-reacteur-2023",
+        1,
+        "Affiche du Reacteur : un élève code aux côtés de son formateur, « Apprendre à coder, oui ! Mais jamais seul »",
+      ),
+    ],
+  },
+  {
     slug: "master-dev-france-2025",
     name: "Master Dev France 2025",
     date: "2025-03-13",

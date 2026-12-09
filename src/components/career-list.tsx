@@ -1,5 +1,3 @@
-import Image from "next/image";
-
 import { careerEntries } from "@/content/stats";
 
 function year(value: string): string {
@@ -18,34 +16,9 @@ export function CareerList() {
           <span className="pt-0.5 font-mono text-[12px] text-faint">
             {year(entry.start)} — {entry.end ? year(entry.end) : "auj."}
           </span>
-          <div>
+          <span>
             <b className="font-medium text-foreground">{entry.title}</b> · {entry.organization}
-            {(entry.image || entry.link) && (
-              <div className="mt-3 flex items-center gap-3.5">
-                {entry.image && (
-                  <Image
-                    src={entry.image.src}
-                    alt={entry.image.alt}
-                    width={96}
-                    height={96}
-                    className="size-24 shrink-0 rounded-[10px] border border-border object-cover"
-                  />
-                )}
-                {entry.link && (
-                  <a
-                    href={entry.link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-6 items-center gap-1.5 text-[13px] font-medium text-brand underline-offset-4 hover:underline focus-visible:underline"
-                  >
-                    <span aria-hidden="true">▶</span>
-                    {entry.link.label}
-                    <span className="sr-only"> (s&apos;ouvre dans un nouvel onglet)</span>
-                  </a>
-                )}
-              </div>
-            )}
-          </div>
+          </span>
           <span className="text-[12px] text-faint">
             {entry.kind === "experience" ? "Expérience" : "Formation"}
           </span>

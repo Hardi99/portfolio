@@ -32,7 +32,7 @@ export function StatCounter({
   const display = reduce ? value : shown;
 
   return (
-    <div className={cn("px-5 py-[18px]", className)}>
+    <div className={cn("px-5 py-[18px] text-center", className)}>
       <span className="sr-only">
         {value} {label}
       </span>
