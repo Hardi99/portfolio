@@ -32,7 +32,7 @@ const linkLabels: Record<keyof ProjectLinks, string> = {
 
 export default function ProjectPage({ params }: PageProps<"/projets/[slug]">) {
   return (
-    <article className={cn(containerClass, "pt-[72px] pb-6")}>
+    <article className={cn(containerClass, "max-w-[920px] pt-[72px] pb-6")}>
       <Link
         href="/projets"
         className="inline-flex min-h-11 items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"

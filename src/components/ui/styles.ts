@@ -2,8 +2,8 @@ import { cn } from "@/lib/utils";
 
 // Classes partagées, reprises de la maquette (competences-communaute.html).
 
-/** `.wrap` : 920 px de large dont 36 px de marge latérale (20 px sur mobile). */
-export const containerClass = "mx-auto w-full max-w-[920px] px-5 text-muted-foreground sm:px-9";
+/** `.wrap` : 1200 px de large dont 36 px de marge latérale (20 px sur mobile, 48 px dès lg). */
+export const containerClass = "mx-auto w-full max-w-[1200px] px-5 text-muted-foreground sm:px-9 lg:px-12";
 
 /** `section` : 72 px au-dessus, 24 px en dessous. */
 export const sectionClass = "scroll-mt-20 pt-[72px] pb-6";

@@ -64,7 +64,7 @@ export function ProjectExplorer({ projects, techs }: ProjectExplorerProps) {
         {visibleProjects.length} projet{visibleProjects.length > 1 ? "s" : ""}
       </p>
 
-      <motion.ul layout className="grid gap-3.5 sm:grid-cols-2">
+      <motion.ul layout className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
           {visibleProjects.map((project) => (
             <motion.li

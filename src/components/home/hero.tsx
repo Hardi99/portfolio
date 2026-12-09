@@ -18,7 +18,7 @@ export function Hero({ stats }: { stats: ReturnType<typeof homeStats> }) {
       </p>
       <h1
         id="hero-title"
-        className="mt-3.5 max-w-[720px] text-[36px] leading-[1.05] font-semibold tracking-[-0.04em] text-foreground sm:text-[44px] md:text-[52px]"
+        className="mt-3.5 max-w-[880px] text-[36px] leading-[1.05] font-semibold tracking-[-0.04em] text-foreground sm:text-[44px] md:text-[52px]"
       >
         Je construis des produits web solides,{" "}
         <span className="text-brand">et je partage ce que j&apos;apprends.</span>
