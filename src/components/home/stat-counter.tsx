@@ -1,9 +1,11 @@
 "use client";
 
-import { animate, useReducedMotion } from "motion/react";
+import { useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 
 import { cn } from "@/lib/utils";
+
+const DURATION_MS = 900;
 
 // Compteur : la valeur finale est lue par les lecteurs d'écran, la partie visuelle
 // compte de 0 à la valeur (sauf si le mouvement est réduit).
@@ -21,12 +23,17 @@ export function StatCounter({
 
   useEffect(() => {
     if (reduce) return;
-    const controls = animate(0, value, {
-      duration: 0.9,
-      onUpdate: (latest) => setShown(Math.round(latest)),
-      onComplete: () => setShown(value),
-    });
-    return () => controls.stop();
+    // Compte en 0,9 s avec un ralenti en fin de course, sans le moteur de Motion
+    // (qui pesait sur le premier affichage pour trois nombres).
+    let frame = 0;
+    const start = performance.now();
+    const tick = (now: number) => {
+      const t = Math.min((now - start) / DURATION_MS, 1);
+      setShown(Math.round(value * (1 - (1 - t) ** 3)));
+      if (t < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
   }, [reduce, value]);
 
   const display = reduce ? value : shown;

@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { parseAsString, parseAsStringLiteral, useQueryStates } from "nuqs";
 
 import { ProjectCard } from "@/components/projects/project-card";
@@ -64,10 +64,10 @@ export function ProjectExplorer({ projects, techs }: ProjectExplorerProps) {
         {visibleProjects.length} projet{visibleProjects.length > 1 ? "s" : ""}
       </p>
 
-      <motion.ul layout className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+      <m.ul layout className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
           {visibleProjects.map((project) => (
-            <motion.li
+            <m.li
               key={project.slug}
               layout
               initial={{ opacity: 0, scale: 0.96 }}
@@ -76,10 +76,10 @@ export function ProjectExplorer({ projects, techs }: ProjectExplorerProps) {
               transition={{ duration: 0.2 }}
             >
               <ProjectCard project={project} state="default" highlightTech={highlightTech} />
-            </motion.li>
+            </m.li>
           ))}
         </AnimatePresence>
-      </motion.ul>
+      </m.ul>
 
       {visibleProjects.length === 0 && (
         <p className="text-muted-foreground">

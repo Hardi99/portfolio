@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { m, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
@@ -13,9 +13,9 @@ type RevealProps = {
 };
 
 const motionTags = {
-  div: motion.div,
-  section: motion.section,
-  li: motion.li,
+  div: m.div,
+  section: m.section,
+  li: m.li,
 } as const;
 
 // Apparition au défilement (opacity + transform uniquement).
