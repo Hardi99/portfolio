@@ -113,7 +113,9 @@ describe("EngagementCalendar", () => {
     expect(screen.getByText("Aucun événement pour l'instant")).toBeInTheDocument();
   });
 
-  test("cases d'au moins 24 px et texte lisible sur les niveaux pleins", () => {
+  // Mobile : cases carrées de ~21 px espacées de 4 px, soit plus de 24 px de centre à centre
+  // (exception d'espacement du critère 2.5.8). Dès `sm` : 24 px minimum.
+  test("cases carrées sur mobile, 24 px dès sm, texte lisible sur les niveaux pleins", () => {
     render(
       <EngagementCalendar
         events={[
@@ -125,7 +127,13 @@ describe("EngagementCalendar", () => {
       />,
     );
     const cell = screen.getByRole("button", { name: /^mars 2025/ });
-    expect(cell).toHaveClass("min-h-6", "sm:min-w-6", "bg-brand", "text-background");
+    expect(cell).toHaveClass(
+      "aspect-square",
+      "sm:min-h-6",
+      "sm:min-w-6",
+      "bg-brand",
+      "text-background",
+    );
     expect(screen.getByRole("button", { name: "avril 2025 : aucun événement" })).toHaveClass(
       "text-foreground",
     );

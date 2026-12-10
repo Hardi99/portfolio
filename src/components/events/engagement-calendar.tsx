@@ -171,7 +171,9 @@ function YearRow({
     <>
       <span className="col-span-full font-mono text-[11px] text-faint sm:col-span-1">{year}</span>
       {cells.map((cell) => {
-        const base = `flex aspect-[1.6] min-h-6 min-w-0 items-center sm:min-w-6 justify-center rounded-[5px] font-mono text-[10px] font-medium ${LEVEL_CLASS[cell.level]} ${LEVEL_TEXT[cell.level]}`;
+        // Mobile : cases carrées qui se partagent la largeur (une hauteur minimale
+        // imposait 38 px par mois et faisait déborder la grille). Dès `sm` : format de la maquette.
+        const base = `flex aspect-square min-w-0 items-center justify-center sm:aspect-[1.6] sm:min-h-6 sm:min-w-6 rounded-[5px] font-mono text-[10px] font-medium ${LEVEL_CLASS[cell.level]} ${LEVEL_TEXT[cell.level]}`;
         if (cell.future && cell.events.length === 0) {
           return <span key={cell.month} aria-hidden="true" className={base} />;
         }
