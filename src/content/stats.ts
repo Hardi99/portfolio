@@ -92,10 +92,13 @@ export function sortEventsByRecent(list: TechEvent[]): TechEvent[] {
 
 export function homeEvents(list: TechEvent[], limit = 6): TechEvent[] {
   const recent = sortEventsByRecent(list);
-  return [
+  // « featured » sert à choisir les événements retenus, pas à les placer en tête :
+  // l'accueil reste dans l'ordre chronologique, du plus récent au plus ancien.
+  const picked = [
     ...recent.filter((event) => event.featured),
     ...recent.filter((event) => !event.featured),
   ].slice(0, limit);
+  return sortEventsByRecent(picked);
 }
 
 export function homeStats(

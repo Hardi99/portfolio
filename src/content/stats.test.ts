@@ -91,14 +91,14 @@ test("countByInvolvement", () => {
     ]),
   ).toEqual({ all: 3, speaker: 2, hackathon: 1, bénévole: 0, participant: 0 });
 });
-test("homeEvents : mis en avant d'abord, puis les plus récents, 6 au maximum", () => {
+test("homeEvents : les mis en avant sont retenus, mais l'affichage reste chronologique", () => {
   const list = [
     ev("2024-01-01", "participant", { slug: "old", featured: true }),
     ...["2025-01", "2025-02", "2025-03", "2025-04", "2025-05", "2025-06", "2025-07"].map(
       (m, i) => ev(`${m}-01`, "participant", { slug: `e${i}` }),
     ),
   ];
-  expect(homeEvents(list).map((e) => e.slug)).toEqual(["old", "e6", "e5", "e4", "e3", "e2"]);
+  expect(homeEvents(list).map((e) => e.slug)).toEqual(["e6", "e5", "e4", "e3", "e2", "old"]);
 });
 test("homeStats", () => {
   expect(

@@ -45,7 +45,7 @@ export const events: TechEvent[] = [
     slug: "ng-baguette-conf-2025",
     name: "NG Baguette Conf",
     date: "2025-05-24",
-    city: "Paris",
+    city: "Nantes",
     involvement: "participant",
     description:
       "Conférence de la communauté Angular française : accessibilité, httpResource, SSR et hydratation au programme.",
