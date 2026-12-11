@@ -82,7 +82,9 @@ export default function Home() {
         <Reveal>
           <Eyebrow>03 · Parcours</Eyebrow>
           <h2 id="parcours-title" className={h2Class}>
-            Formation et expérience.
+            {/* Les deux mots servent de légende : mêmes couleurs que les libellés de la liste. */}
+            <span className="career-text-formation">Formation</span> et{" "}
+            <span className="career-text-experience">expérience</span>.
           </h2>
           <CareerList />
         </Reveal>
