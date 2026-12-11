@@ -85,7 +85,7 @@ export function SkillExplorer({
         className="mt-4 flex min-h-[22px] flex-wrap items-center gap-2.5 text-[13px] text-muted-foreground"
       >
         {active === null ? (
-          <span>Clique sur une compétence pour voir les projets qui la prouvent.</span>
+          null
         ) : (
           <>
             <span>

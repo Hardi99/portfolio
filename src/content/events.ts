@@ -48,7 +48,7 @@ export const events: TechEvent[] = [
     city: "Nantes",
     involvement: "participant",
     description:
-      "Conférence de la communauté Angular française : accessibilité, httpResource, SSR et hydratation au programme.",
+      "Conférence de Angular Devs France : accessibilité, httpResource, SSR et hydratation au programme.",
     featured: true,
     photos: [
       photo(
@@ -88,11 +88,11 @@ export const events: TechEvent[] = [
   },
   {
     slug: "codingame-2026",
-    name: "Soirée CodinGame",
+    name: "Soirée CodinGame chez Steamulo",
     date: "2026-03-26",
     city: "Paris",
     involvement: "participant",
-    description: "Soirée communautaire chez CodinGame.",
+    description: "Des défis de code pour le plaisir, avec des chèques cadeaux à gagner.",
     photos: [photo("codingame-2026", 1, "Participants réunis pendant la soirée CodinGame")],
   },
 ];

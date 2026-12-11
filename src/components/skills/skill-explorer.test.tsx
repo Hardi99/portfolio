@@ -67,11 +67,9 @@ describe("SkillExplorer", () => {
     );
   });
 
-  test("état initial : message d'invite et tous les projets par défaut", () => {
+  test("état initial : aucun message et tous les projets par défaut", () => {
     setup();
-    expect(screen.getByRole("status")).toHaveTextContent(
-      "Clique sur une compétence pour voir les projets qui la prouvent.",
-    );
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
     expect(states()).toEqual(["default", "default", "default"]);
   });
 
