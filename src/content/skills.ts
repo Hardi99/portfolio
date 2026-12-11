@@ -10,7 +10,7 @@ export const skills: Skill[] = [
   { name: "Svelte", domain: "front" },
   { name: "TypeScript", domain: "front" },
   { name: "Tailwind CSS", domain: "front" },
-  { name: "Hono", domain: "back" },
+  { name: "Node.js", domain: "back" },
   { name: "Stripe", domain: "back" },
   { name: "OpenAI API", domain: "back" },
   { name: "PostgreSQL", domain: "data" },

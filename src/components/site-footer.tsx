@@ -1,3 +1,5 @@
+import { Download } from "lucide-react";
+
 import { GithubIcon, LinkedinIcon } from "@/components/brand-icons";
 import { containerClass } from "@/components/ui/styles";
 import { getNow } from "@/lib/now";
@@ -19,7 +21,13 @@ export async function SiteFooter() {
         <p>
           © {year} {site.name} · Next.js · Vercel
         </p>
-        <ul className="flex items-center gap-1" aria-label="Réseaux">
+        <ul className="flex flex-wrap items-center gap-1" aria-label="Réseaux et CV">
+          <li>
+            <a href={site.cvUrl} download="CV_Hardi_Tabuna.pdf" className={linkClass}>
+              <Download aria-hidden="true" className="size-4" />
+              CV (PDF)
+            </a>
+          </li>
           <li>
             <a href={site.links.github} className={linkClass}>
               <GithubIcon aria-hidden="true" className="size-4" />

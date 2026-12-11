@@ -5,8 +5,8 @@ import type { IconType } from "react-icons";
 import {
   SiDrizzle,
   SiFigma,
-  SiHono,
   SiNextdotjs,
+  SiNodedotjs,
   SiPostgresql,
   SiReact,
   SiStripe,
@@ -27,7 +27,7 @@ const icons: Record<string, IconType | LucideIcon> = {
   Svelte: SiSvelte,
   TypeScript: SiTypescript,
   "Tailwind CSS": SiTailwindcss,
-  Hono: SiHono,
+  "Node.js": SiNodedotjs,
   Supabase: SiSupabase,
   Stripe: SiStripe,
   "OpenAI API": Sparkles,

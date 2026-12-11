@@ -9,7 +9,7 @@ export const projects: Project[] = [
     summary:
       "Plugin Figma de versioning et de QA pour les équipes design : checkpoints, diff géométrique au centième de pixel, branches et changelog rédigé par IA.",
     type: "figma-plugin",
-    techs: ["TypeScript", "Tailwind CSS", "Hono", "Supabase", "PostgreSQL", "OpenAI API", "Figma API"],
+    techs: ["TypeScript", "Tailwind CSS", "Node.js", "Supabase", "PostgreSQL", "OpenAI API", "Figma API"],
     year: 2026,
     image: "/projects/design-guardian.webp",
     featured: true,
