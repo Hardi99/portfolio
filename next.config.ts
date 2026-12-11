@@ -32,6 +32,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  // Rappels de mise à jour de Next : uniquement les correctifs de sécurité.
+  experimental: { agentUpgrade: "security" },
   poweredByHeader: false,
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
