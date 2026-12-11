@@ -1,4 +1,4 @@
-import { ArrowUpRight, Download } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -62,7 +62,6 @@ export function Hero({
             Voir mes projets
           </Link>
           <a href={site.cvUrl} download="CV_Hardi_Tabuna.pdf" className={btnSecondaryClass}>
-            <Download aria-hidden="true" className="size-4" />
             Télécharger mon CV
           </a>
           <Link href="#communaute" className={btnSecondaryClass}>
