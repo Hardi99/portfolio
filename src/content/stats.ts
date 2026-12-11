@@ -49,40 +49,33 @@ export function skillGroups(skillList: Skill[], projectList: Project[]): SkillGr
     .filter((group) => group.skills.length > 0);
 }
 
-export type MonthCell = {
-  year: number;
-  month: number;
-  events: TechEvent[];
-  level: 0 | 1 | 2 | 3;
-  future: boolean;
-};
+/** Mois abrégés, en capitales comme dans la maquette (« OCT 2026 », « SEPT 2025 »). */
+export const MONTHS_SHORT = [
+  "JANV",
+  "FÉV",
+  "MARS",
+  "AVR",
+  "MAI",
+  "JUIN",
+  "JUIL",
+  "AOÛT",
+  "SEPT",
+  "OCT",
+  "NOV",
+  "DÉC",
+] as const;
 
-export function eventsByMonth(
-  list: TechEvent[],
-  now: { year: number; month: number },
-): { years: number[]; cells: MonthCell[] } {
-  const eventYears = list.map((event) => parseDay(event.date).year);
-  const first = Math.min(now.year, ...eventYears);
-  const last = Math.max(now.year, ...eventYears);
-  const years: number[] = [];
-  for (let y = first; y <= last; y++) years.push(y);
+export type YearGroup = { year: number; events: TechEvent[] };
 
-  const cells: MonthCell[] = years.flatMap((year) =>
-    Array.from({ length: 12 }, (_, month) => {
-      const events = list.filter((event) => {
-        const d = parseDay(event.date);
-        return d.year === year && d.month === month;
-      });
-      return {
-        year,
-        month,
-        events,
-        level: Math.min(events.length, 3) as 0 | 1 | 2 | 3,
-        future: year > now.year || (year === now.year && month > now.month),
-      };
-    }),
-  );
-  return { years, cells };
+/** Événements regroupés par année, du plus récent au plus ancien. Les années sans événement
+ *  sont omises : une liste de cases vides donnait une impression d'absence. */
+export function eventsByYear(list: TechEvent[]): YearGroup[] {
+  const groups = new Map<number, TechEvent[]>();
+  for (const event of sortEventsByRecent(list)) {
+    const { year } = parseDay(event.date);
+    groups.set(year, [...(groups.get(year) ?? []), event]);
+  }
+  return [...groups].map(([year, events]) => ({ year, events }));
 }
 
 export function countByInvolvement(list: TechEvent[]): Record<Involvement | "all", number> {

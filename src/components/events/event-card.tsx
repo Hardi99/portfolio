@@ -1,36 +1,20 @@
 import { ArrowUpRight, Play } from "lucide-react";
 import Image from "next/image";
 
-import { parseDay } from "@/content/stats";
+import { MONTHS_SHORT, parseDay } from "@/content/stats";
 import { involvementLabels, type Involvement, type TechEvent } from "@/content/types";
 import { cn } from "@/lib/utils";
 
-const badgeClass: Record<Involvement, string> = {
+export const badgeClass: Record<Involvement, string> = {
   speaker: "badge-speaker",
   hackathon: "badge-hackathon",
   bénévole: "badge-bénévole",
   participant: "badge-participant",
 };
 
-// Mois abrégés comme dans la maquette (« OCT 2026 », « SEPT 2025 »).
-const months = [
-  "JANV",
-  "FÉV",
-  "MARS",
-  "AVR",
-  "MAI",
-  "JUIN",
-  "JUIL",
-  "AOÛT",
-  "SEPT",
-  "OCT",
-  "NOV",
-  "DÉC",
-];
-
 function formatMonth(date: string): string {
   const { year, month } = parseDay(date);
-  return `${months[month]} ${year}`;
+  return `${MONTHS_SHORT[month]} ${year}`;
 }
 
 // `.ev` de la maquette. Seuls transform et opacity sont animés.

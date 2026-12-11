@@ -18,9 +18,6 @@
   --color-brand-ink: var(--brand-ink);
   --color-brand-ink-muted: var(--brand-ink-muted);
   --color-inverse-hover: var(--inverse-hover);
-  --color-cal-0: var(--cal-0);
-  --color-cal-1: var(--cal-1);
-  --color-cal-2: var(--cal-2);
   --color-scrim: var(--scrim);
   --color-on-scrim: var(--on-scrim);
   --font-sans: var(--font-inter);
@@ -94,9 +91,6 @@
   --brand-ink: #312E81;
   --brand-ink-muted: #4338CA;
   --inverse-hover: #262A33;
-  --cal-0: #ECEEF2;
-  --cal-1: #C7D2FE;
-  --cal-2: #A5B4FC;
   --scrim: #000000;
   --on-scrim: #FFFFFF;
   --chart-1: oklch(0.87 0 0);
@@ -146,9 +140,6 @@
   --brand-ink: #E0E7FF;
   --brand-ink-muted: #A5B4FC;
   --inverse-hover: #FFFFFF;
-  --cal-0: #191D26;
-  --cal-1: #2B2F6B;
-  --cal-2: #4F55C9;
   --scrim: #000000;
   --on-scrim: #FFFFFF;
   --chart-1: oklch(0.87 0 0);

@@ -24,18 +24,21 @@ export function SkillExplorer({
 
   return (
     <>
-      {/* `.skills` : 4 colonnes, 12 px d'écart, 28 px sous le texte d'introduction. */}
-      <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-4">
+      {/* Une rangée de puces par domaine, au-dessus des projets : les compétences servent de filtre. */}
+      <div className="mt-7 flex flex-col gap-2.5">
         {groups.map((group) => (
           <section
             key={group.domain}
-            className="rounded-[12px] border border-border bg-card p-4"
+            aria-labelledby={`skills-${group.domain}`}
+            className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3"
           >
-            <h3 className="mb-3 font-mono text-[11px] font-medium tracking-[0.08em] text-muted-foreground uppercase">
+            <h3
+              id={`skills-${group.domain}`}
+              className="shrink-0 font-mono text-[11px] font-medium tracking-[0.08em] text-muted-foreground uppercase sm:w-[104px]"
+            >
               {group.label}
             </h3>
-            {/* `.sk` : lignes sans bordure qui débordent de 9 px de chaque côté. */}
-            <ul className="-mx-[9px] flex flex-col">
+            <ul className="flex flex-wrap gap-1.5">
               {group.skills.map((skill) => {
                 const pressed = active === skill.name;
                 return (
@@ -45,18 +48,18 @@ export function SkillExplorer({
                       aria-pressed={pressed}
                       onClick={() => setActive(pressed ? null : skill.name)}
                       className={cn(
-                        "flex w-full items-center justify-between gap-2 rounded-[7px] px-[9px] py-[7px] text-left text-[14px]",
-                        "focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand",
-                        pressed ? "bg-brand/14 text-brand-ink" : "text-skill hover:bg-subtle",
+                        "inline-flex min-h-9 items-center gap-2 rounded-full border px-3 text-[13px]",
+                        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+                        pressed
+                          ? "border-brand/50 bg-brand/14 text-brand-ink"
+                          : "border-border text-skill hover:bg-subtle",
                       )}
                     >
-                      <span className="flex items-center gap-2">
-                        <TechIcon
-                          name={skill.name}
-                          className={pressed ? "text-brand-ink" : "text-muted-foreground"}
-                        />
-                        {skill.name}
-                      </span>
+                      <TechIcon
+                        name={skill.name}
+                        className={pressed ? "text-brand-ink" : "text-muted-foreground"}
+                      />
+                      {skill.name}
                       <small
                         className={cn(
                           "font-mono text-[11px] font-normal",

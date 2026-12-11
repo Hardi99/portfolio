@@ -3,8 +3,8 @@ import Link from "next/link";
 import { CareerList } from "@/components/career-list";
 import { ContactSection } from "@/components/contact-section";
 import { Eyebrow } from "@/components/eyebrow";
-import { EngagementCalendar } from "@/components/events/engagement-calendar";
 import { EventGalleryLocal } from "@/components/events/event-gallery";
+import { EventYears } from "@/components/events/event-years";
 import { Hero } from "@/components/home/hero";
 import { Reveal } from "@/components/motion/reveal";
 import { SkillExplorer } from "@/components/skills/skill-explorer";
@@ -23,22 +23,23 @@ import {
   homeStats,
   skillGroups,
 } from "@/content/stats";
-import { getNow } from "@/lib/now";
 
-export default async function Home() {
-  const now = await getNow();
+export default function Home() {
   return (
     <div className={containerClass}>
-      <Hero stats={homeStats(projects, events, skills)} />
+      <Hero
+        stats={homeStats(projects, events, skills)}
+        featured={featuredProjects.find((project) => project.image)}
+      />
 
-      <section id="competences" aria-labelledby="competences-title" className={sectionClass}>
+      <section id="projets" aria-labelledby="projets-title" className={sectionClass}>
         <Reveal>
-          <Eyebrow>01 · Compétences</Eyebrow>
-          <h2 id="competences-title" className={h2Class}>
-            Ce que je sais faire, preuves à l&apos;appui.
+          <Eyebrow>01 · Projets</Eyebrow>
+          <h2 id="projets-title" className={h2Class}>
+            Ce que j&apos;ai construit, preuves à l&apos;appui.
           </h2>
           <p className={leadClass}>
-            Pas de barres de niveau : clique sur une compétence pour voir les projets où je l&apos;ai
+            Pas de barres de niveau : choisis une compétence pour voir les projets où je l&apos;ai
             utilisée.
           </p>
           <SkillExplorer
@@ -64,7 +65,7 @@ export default async function Home() {
             souvent un coup de main comme bénévole.
           </p>
           <div className="mt-[26px]">
-            <EngagementCalendar events={events} now={now} />
+            <EventYears events={events} />
           </div>
           <div className="mt-[26px]">
             <EventGalleryLocal events={events} counts={countByInvolvement(events)} limit={6} />

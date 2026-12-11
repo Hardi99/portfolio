@@ -18,7 +18,7 @@ export const site = {
 } as const;
 
 export const navigation = [
-  { href: "/#competences", label: "Compétences" },
+  { href: "/#projets", label: "Projets" },
   { href: "/#communaute", label: "Communauté" },
   { href: "/#parcours", label: "Parcours" },
   { href: "/#contact", label: "Contact" },

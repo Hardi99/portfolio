@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import {
   countByInvolvement,
-  eventsByMonth,
+  eventsByYear,
   homeEvents,
   homeStats,
   orphanSkills,
@@ -70,28 +70,17 @@ test("skillGroups compte et exclut les domaines vides", () => {
   expect(g.map((x) => x.domain)).toEqual(["front", "data"]);
   expect(g[1].skills).toEqual([{ name: "SQL", count: 2 }]);
 });
-test("eventsByMonth couvre de janvier de la première année à décembre de l'année courante", () => {
-  const r = eventsByMonth([ev("2024-03-10", "participant")], { year: 2026, month: 4 });
-  expect(r.years).toEqual([2024, 2025, 2026]);
-  expect(r.cells).toHaveLength(36);
-  expect(r.cells.find((c) => c.year === 2024 && c.month === 2)!.events).toHaveLength(1);
-  expect(r.cells.find((c) => c.year === 2026 && c.month === 5)!.future).toBe(true);
-  expect(r.cells.find((c) => c.year === 2026 && c.month === 4)!.future).toBe(false);
+test("eventsByYear : années récentes d'abord, années vides omises", () => {
+  const r = eventsByYear([
+    ev("2023-07-01", "participant"),
+    ev("2025-03-13", "hackathon"),
+    ev("2025-12-08", "bénévole"),
+  ]);
+  expect(r.map((g) => g.year)).toEqual([2025, 2023]);
+  expect(r[0].events.map((e) => e.date)).toEqual(["2025-12-08", "2025-03-13"]);
 });
-test("niveau plafonné à 3", () => {
-  const four = ["01", "05", "10", "20"].map((d) => ev(`2025-06-${d}`, "participant"));
-  expect(
-    eventsByMonth(four, { year: 2025, month: 11 }).cells.find((c) => c.month === 5)!.level,
-  ).toBe(3);
-});
-test("événement futur de l'année courante placé dans sa case", () => {
-  const r = eventsByMonth([ev("2026-11-02", "speaker")], { year: 2026, month: 4 });
-  expect(r.cells.find((c) => c.month === 10)!.events).toHaveLength(1);
-});
-test("aucun événement : seulement l'année courante, vide", () => {
-  const r = eventsByMonth([], { year: 2026, month: 0 });
-  expect(r.years).toEqual([2026]);
-  expect(r.cells.every((c) => c.events.length === 0)).toBe(true);
+test("eventsByYear : aucun événement, aucune année", () => {
+  expect(eventsByYear([])).toEqual([]);
 });
 test("countByInvolvement", () => {
   expect(
