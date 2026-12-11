@@ -53,15 +53,21 @@ export default function EventLightbox({
       slides={slides}
       labels={lightboxLabels}
       render={{
-        slide: ({ slide }) =>
+        // La galerie prépare aussi les diapositives voisines : le lecteur n'est monté que sur la
+        // diapositive affichée (offset 0). La vidéo démarre donc à l'arrivée et s'arrête au départ.
+        slide: ({ slide, offset }) =>
           slide.type === "youtube" ? (
-            <iframe
-              src={`https://www.youtube-nocookie.com/embed/${slide.youtubeId}`}
-              title={slide.title}
-              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-              className="aspect-video w-full max-w-[960px] border-0"
-            />
+            offset === 0 ? (
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${slide.youtubeId}?autoplay=1`}
+                title={slide.title}
+                allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                className="aspect-video w-full max-w-[960px] border-0"
+              />
+            ) : (
+              <div aria-hidden="true" className="aspect-video w-full max-w-[960px] bg-black" />
+            )
           ) : undefined,
       }}
     />
