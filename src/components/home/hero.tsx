@@ -44,10 +44,11 @@ export function Hero({
         </p>
         <h1
           id="hero-title"
-          className="mt-3.5 text-[36px] leading-[1.05] font-semibold tracking-[-0.04em] text-foreground sm:text-[44px] xl:text-[52px]"
+          className="mt-3.5 text-[36px] leading-[1.05] font-semibold tracking-[-0.04em] text-balance text-foreground sm:text-[44px] xl:text-[52px]"
         >
           Je construis des produits web solides,{" "}
-          <span className="text-brand">je partage ce que j&apos;apprends.</span>
+          {/* Bloc : la partie colorée commence toujours en début de ligne, à toutes les tailles. */}
+          <span className="block text-brand">je partage ce que j&apos;apprends.</span>
         </h1>
         <p className="mt-[18px] max-w-[560px] text-[17px] leading-[1.65] text-muted-foreground">
           Développeur full-stack, de l&apos;interface à la base de données : plateformes clients,
