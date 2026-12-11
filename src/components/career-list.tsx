@@ -5,22 +5,15 @@ function year(value: string): string {
   return value.split("-")[0];
 }
 
-// Une couleur par type, reprise du titre de section (qui sert de légende), sur le point et le
-// libellé de chaque ligne.
-// Le libellé texte reste affiché : la couleur n'est jamais la seule information.
-const kinds: Record<
-  CareerEntry["kind"],
-  { label: string; badge: string; dot: string }
-> = {
+// Un badge coloré par type ; son libellé reste lisible sans la couleur.
+const kinds: Record<CareerEntry["kind"], { label: string; badge: string }> = {
   experience: {
     label: "Expérience",
     badge: "career-experience",
-    dot: "career-dot-experience",
   },
   education: {
     label: "Formation",
     badge: "career-formation",
-    dot: "career-dot-formation",
   },
 };
 
@@ -35,11 +28,7 @@ export function CareerList() {
             key={`${entry.kind}-${entry.start}-${entry.organization}`}
             className="grid gap-1 border-b border-border py-3.5 text-[14px] text-muted-foreground sm:grid-cols-[120px_1fr_auto] sm:items-baseline sm:gap-4"
           >
-            <span className="inline-flex items-center gap-2 pt-0.5 font-mono text-[12px] text-faint">
-              <span
-                aria-hidden="true"
-                className={cn("size-1.5 shrink-0 rounded-full", kind.dot)}
-              />
+            <span className="pt-0.5 font-mono text-[12px] text-faint">
               {year(entry.start)} — {entry.end ? year(entry.end) : "auj."}
             </span>
             <span>

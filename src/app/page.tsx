@@ -39,8 +39,7 @@ export default function Home() {
             Ce que j&apos;ai construit, preuves à l&apos;appui.
           </h2>
           <p className={leadClass}>
-            Pas de barres de niveau : choisis une compétence pour voir les projets où je l&apos;ai
-            utilisée.
+            Choisis une compétence pour voir les projets où je l&apos;ai utilisée.
           </p>
           <SkillExplorer
             groups={skillGroups(skills, projects)}
@@ -82,9 +81,7 @@ export default function Home() {
         <Reveal>
           <Eyebrow>03 · Parcours</Eyebrow>
           <h2 id="parcours-title" className={h2Class}>
-            {/* Les deux mots servent de légende : mêmes couleurs que les libellés de la liste. */}
-            <span className="career-text-formation">Formation</span> et{" "}
-            <span className="career-text-experience">expérience</span>.
+            Formation et expérience.
           </h2>
           <CareerList />
         </Reveal>

@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCircle2, Loader2, Send } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { useActionState } from "react";
 
 import { sendContactMessage, type ContactState } from "@/app/actions/contact";
@@ -111,15 +111,13 @@ export function ContactForm() {
 
       <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-[12px] leading-[1.5] text-muted-foreground sm:max-w-[300px]">
-          Tes informations servent uniquement à te répondre. Elles ne sont ni
-          stockées, ni partagées.
+          Tes informations servent uniquement à te répondre.
         </p>
         <button
           type="submit"
           disabled={pending}
           className={cn(btnPrimaryClass, "shrink-0")}
         >
-          {pending ? <Loader2 className="animate-spin" /> : <Send />}
           {pending ? "Envoi…" : "Envoyer le message"}
         </button>
       </div>
