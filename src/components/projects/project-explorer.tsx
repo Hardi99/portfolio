@@ -3,6 +3,7 @@
 import { AnimatePresence, m } from "motion/react";
 import { parseAsString, parseAsStringLiteral, useQueryStates } from "nuqs";
 
+import { MotionProvider } from "@/components/motion/motion-provider";
 import { ProjectCard } from "@/components/projects/project-card";
 import { projectTypeLabels, projectTypes, type Project } from "@/content/types";
 import { chipClass } from "@/components/ui/styles";
@@ -28,24 +29,38 @@ export function ProjectExplorer({ projects, techs }: ProjectExplorerProps) {
       (!tech || project.techs.some((t) => techSlug(t) === tech)),
   );
   // L'URL porte le slug ; ProjectCard compare le nom affiché.
-  const highlightTech = tech ? techs.find((t) => techSlug(t) === tech) : undefined;
-  const availableTypes = projectTypes.filter((t) => projects.some((p) => p.type === t));
+  const highlightTech = tech
+    ? techs.find((t) => techSlug(t) === tech)
+    : undefined;
+  const availableTypes = projectTypes.filter((t) =>
+    projects.some((p) => p.type === t),
+  );
 
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-4">
         <FilterGroup label="Type">
-          <FilterButton active={!type} onClick={() => setFilters({ type: null })}>
+          <FilterButton
+            active={!type}
+            onClick={() => setFilters({ type: null })}
+          >
             Tous
           </FilterButton>
           {availableTypes.map((t) => (
-            <FilterButton key={t} active={type === t} onClick={() => setFilters({ type: t })}>
+            <FilterButton
+              key={t}
+              active={type === t}
+              onClick={() => setFilters({ type: t })}
+            >
               {projectTypeLabels[t]}
             </FilterButton>
           ))}
         </FilterGroup>
         <FilterGroup label="Technologie">
-          <FilterButton active={!tech} onClick={() => setFilters({ tech: null })}>
+          <FilterButton
+            active={!tech}
+            onClick={() => setFilters({ tech: null })}
+          >
             Toutes
           </FilterButton>
           {techs.map((t) => (
@@ -64,22 +79,29 @@ export function ProjectExplorer({ projects, techs }: ProjectExplorerProps) {
         {visibleProjects.length} projet{visibleProjects.length > 1 ? "s" : ""}
       </p>
 
-      <m.ul layout className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-        <AnimatePresence mode="popLayout">
-          {visibleProjects.map((project) => (
-            <m.li
-              key={project.slug}
-              layout
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.2 }}
-            >
-              <ProjectCard project={project} state="default" highlightTech={highlightTech} />
-            </m.li>
-          ))}
-        </AnimatePresence>
-      </m.ul>
+      {/* Motion n'est chargé que sur cette page, pour l'animation des cartes au filtrage. */}
+      <MotionProvider>
+        <m.ul layout className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+          <AnimatePresence mode="popLayout">
+            {visibleProjects.map((project) => (
+              <m.li
+                key={project.slug}
+                layout
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.2 }}
+              >
+                <ProjectCard
+                  project={project}
+                  state="default"
+                  highlightTech={highlightTech}
+                />
+              </m.li>
+            ))}
+          </AnimatePresence>
+        </m.ul>
+      </MotionProvider>
 
       {visibleProjects.length === 0 && (
         <p className="text-muted-foreground">
@@ -97,9 +119,19 @@ export function ProjectExplorer({ projects, techs }: ProjectExplorerProps) {
   );
 }
 
-function FilterGroup({ label, children }: { label: string; children: React.ReactNode }) {
+function FilterGroup({
+  label,
+  children,
+}: {
+  label: string;
+  children: React.ReactNode;
+}) {
   return (
-    <div role="group" aria-label={label} className="flex flex-wrap items-center gap-1.5">
+    <div
+      role="group"
+      aria-label={label}
+      className="flex flex-wrap items-center gap-1.5"
+    >
       <span className="mr-1.5 font-mono text-[11px] font-medium tracking-[0.08em] text-muted-foreground uppercase">
         {label}
       </span>

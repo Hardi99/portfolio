@@ -1,46 +1,61 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, test, vi } from "vitest";
+import { act, render, screen } from "@testing-library/react";
+import { beforeEach, describe, expect, test, vi } from "vitest";
 
 import { Reveal } from "./reveal";
 
-const m = vi.hoisted(() => ({ reduced: false }));
-
-vi.mock("motion/react", async (orig) => ({
-  ...(await orig<typeof import("motion/react")>()),
-  useReducedMotion: () => m.reduced,
-}));
+// Observateur factice : le test déclenche lui-même l'entrée dans la fenêtre.
+let trigger: (isIntersecting: boolean) => void = () => {};
+const disconnect = vi.fn();
 
 vi.stubGlobal(
   "IntersectionObserver",
   class {
+    constructor(callback: IntersectionObserverCallback) {
+      trigger = (isIntersecting) =>
+        callback([{ isIntersecting } as IntersectionObserverEntry], this as never);
+    }
     observe() {}
     unobserve() {}
-    disconnect() {}
+    disconnect = disconnect;
   },
 );
 
-describe("Reveal", () => {
-  test("reduced motion : contenu rendu, overrides CSS et pas d'opacity 0 inline", () => {
-    m.reduced = true;
-    render(
-      <Reveal className="x">
-        <p>contenu</p>
-      </Reveal>,
-    );
-    const wrapper = screen.getByText("contenu").parentElement as HTMLElement;
-    expect(wrapper).toHaveClass("x", "motion-reduce:opacity-100!", "motion-reduce:transform-none!");
-    expect(wrapper.style.opacity).not.toBe("0");
-  });
+beforeEach(() => disconnect.mockClear());
 
-  test("sans reduced motion : même balisage avec les overrides, contenu rendu", () => {
-    m.reduced = false;
+describe("Reveal", () => {
+  test("rendu masqué par la classe CSS, avec la balise demandée", () => {
     render(
-      <Reveal as="section">
+      <Reveal as="section" className="x">
         <p>contenu</p>
       </Reveal>,
     );
     const wrapper = screen.getByText("contenu").parentElement as HTMLElement;
     expect(wrapper.tagName).toBe("SECTION");
-    expect(wrapper).toHaveClass("motion-reduce:opacity-100!");
+    expect(wrapper).toHaveClass("reveal", "x");
+    expect(wrapper).not.toHaveAttribute("data-visible");
+  });
+
+  test("devient visible en entrant dans la fenêtre, puis cesse d'observer", () => {
+    render(
+      <Reveal>
+        <p>contenu</p>
+      </Reveal>,
+    );
+    const wrapper = screen.getByText("contenu").parentElement as HTMLElement;
+    act(() => trigger(false));
+    expect(wrapper).not.toHaveAttribute("data-visible");
+    act(() => trigger(true));
+    expect(wrapper).toHaveAttribute("data-visible");
+    expect(disconnect).toHaveBeenCalled();
+  });
+
+  test("le délai passe par transition-delay", () => {
+    render(
+      <Reveal delay={0.2}>
+        <p>contenu</p>
+      </Reveal>,
+    );
+    const wrapper = screen.getByText("contenu").parentElement as HTMLElement;
+    expect(wrapper.style.transitionDelay).toBe("0.2s");
   });
 });

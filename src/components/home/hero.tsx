@@ -39,7 +39,7 @@ export function Hero({
             {site.availability}
           </p>
         ) : null}
-        <p className="mt-[18px] font-mono text-[15px] leading-[1.65] font-medium tracking-[0.12em] text-brand uppercase sm:text-[17px]">
+        <p className="mt-[18px] font-mono text-[15px] leading-[1.65] font-medium tracking-[0.12em] whitespace-nowrap text-brand uppercase sm:text-[17px]">
           Software engineer · {site.city}
         </p>
         <h1

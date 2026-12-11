@@ -174,6 +174,25 @@
 }
 
 @layer components {
+  /* Apparition au défilement (voir reveal.tsx) : seuls opacity et transform sont animés. */
+  .reveal {
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 0.6s ease-out,
+      transform 0.6s ease-out;
+  }
+  .reveal[data-visible] {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
   /* Badges de rôle : valeurs exactes de la maquette en sombre (.r-speaker, .r-hack, .r-bene, .r-part). */
   .badge-speaker {
     @apply bg-pink-500/15 text-pink-800 dark:bg-[rgba(244,114,182,0.14)] dark:text-[#F9A8D4];
