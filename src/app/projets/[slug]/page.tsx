@@ -112,7 +112,7 @@ async function ProjectDetails({ params }: Pick<PageProps<"/projets/[slug]">, "pa
           src={project.image}
           alt={`Page d'accueil de ${project.title}`}
           width={1280}
-          height={800}
+          height={720}
           sizes="(min-width: 920px) 848px, 100vw"
           className="mt-8 w-full rounded-[12px] border border-border"
         />

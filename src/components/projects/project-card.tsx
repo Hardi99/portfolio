@@ -41,7 +41,7 @@ export function ProjectCard({
       )}
     >
       {/* Capture en 16:10, cadrée en haut : c'est elle qui donne envie d'ouvrir le projet. */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border bg-gradient-to-br from-muted to-border">
+      <div className="relative aspect-video w-full overflow-hidden border-b border-border bg-gradient-to-br from-muted to-border">
         {project.image ? (
           <Image
             src={project.image}

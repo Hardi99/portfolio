@@ -47,7 +47,7 @@ export function Hero({
           className="mt-3.5 text-[36px] leading-[1.05] font-semibold tracking-[-0.04em] text-foreground sm:text-[44px] xl:text-[52px]"
         >
           Je construis des produits web solides,{" "}
-          <span className="text-brand">et je partage ce que j&apos;apprends.</span>
+          <span className="text-brand">je partage ce que j&apos;apprends.</span>
         </h1>
         <p className="mt-[18px] max-w-[560px] text-[17px] leading-[1.65] text-muted-foreground">
           Développeur full-stack, de l&apos;interface à la base de données : plateformes clients,
@@ -78,12 +78,12 @@ export function Hero({
           href={`/projets/${featured.slug}`}
           className="group/hero hidden overflow-hidden rounded-[14px] border border-border bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand lg:block"
         >
-          <div className="aspect-[16/10] overflow-hidden border-b border-border">
+          <div className="aspect-video overflow-hidden border-b border-border">
             <Image
               src={featured.image}
               alt={`Page d'accueil de ${featured.title}`}
               width={1280}
-              height={800}
+              height={720}
               sizes="(min-width: 1200px) 520px, 45vw"
               className="size-full object-cover object-top transition-transform duration-300 group-hover/hero:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover/hero:scale-100"
             />
